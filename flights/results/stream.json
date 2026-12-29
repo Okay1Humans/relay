@@ -1,0 +1,25 @@
+{
+ "sent": 45883,
+ "bad_records_added": 40,
+ "database_outages": 18,
+ "repeated_batches": 23,
+ "new": 45883,
+ "repeated": 11490,
+ "rejected": 50,
+ "batches": 93,
+ "stored": 45883,
+ "missing": 0,
+ "incomplete_flights": 0,
+ "seconds": 3.3,
+ "overview": {
+  "flights": 371,
+  "hours": 11.820472222222227,
+  "events": 45883,
+  "air": 2,
+  "ground": 1,
+  "off": 8,
+  "failsafe": 8,
+  "incomplete": 0,
+  "rejected": 4
+ }
+}

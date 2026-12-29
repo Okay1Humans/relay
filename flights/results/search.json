@@ -1,0 +1,178 @@
+{
+ "flights": 371,
+ "queries": 14,
+ "postgresql_precision": 0.5,
+ "postgresql_recall": 0.5,
+ "elasticsearch_precision": 1.0,
+ "elasticsearch_recall": 1.0,
+ "each": [
+  {
+   "words": "offboard",
+   "right_answers": 206,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "ofboard",
+   "right_answers": 206,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "stabilized",
+   "right_answers": 57,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "stabilised",
+   "right_answers": 57,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "kill switch",
+   "right_answers": 165,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "kil swich",
+   "right_answers": 165,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "failsafe",
+   "right_answers": 8,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "failsave",
+   "right_answers": 8,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "low battery",
+   "right_answers": 4,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "low batery",
+   "right_answers": 4,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "radio lost air",
+   "right_answers": 2,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "radoi lost air",
+   "right_answers": 2,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "descend",
+   "right_answers": 3,
+   "postgresql": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  {
+   "words": "decend",
+   "right_answers": 3,
+   "postgresql": {
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "elasticsearch": {
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  }
+ ]
+}

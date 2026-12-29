@@ -1,0 +1,43 @@
+name: relay
+
+x-relay: &relay
+  build: .
+  image: relay
+  restart: unless-stopped
+  depends_on:
+    db: { condition: service_healthy }
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_DB: relay
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and fill it in}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "relay", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 20
+
+  app:
+    <<: *relay
+    ports: ["${RELAY_PORT:-5300}:5300"]
+    environment: &settings
+      DATABASE_URL: postgresql://relay@db/relay
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      RELAY_INVITE_CODE: ${RELAY_INVITE_CODE:?Copy .env.example to .env and fill it in}
+      RELAY_RATE_LIMIT: ${RELAY_RATE_LIMIT:-1}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+
+  backup:
+    <<: *relay
+    command: ["python", "-m", "relay.backup", "create", "--every", "24", "--keep", "14"]
+    healthcheck: { disable: true }
+    environment: *settings
+    volumes: ["backups:/backups"]
+
+volumes:
+  db:
+  backups:

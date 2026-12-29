@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "version": 1,
+  "level": "beginner",
+  "topics": [
+    "physics",
+    "template"
+  ],
+  "authors": [
+    "Relay project"
+  ],
+  "license": "CC0-1.0",
+  "id": "starter",
+  "title": "Starter pack: the pendulum",
+  "summary": "A one-day example that uses every kind of block. Copy it to make your own.",
+  "language": "en",
+  "notes": "Drafted with AI assistance (Claude) for the Relay pilot. The numbers are rounded, typical values chosen for teaching, not measurements of a particular product. Found a mistake? Tell your organizer.",
+  "days": [
+    {
+      "id": "pendulum",
+      "title": "What sets the beat of a pendulum?",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "Hang a key from a string and let it swing a little. One full swing, there and back, takes the same time again and again.\n\n> time = 2π × √(length ÷ gravity)"
+        },
+        {
+          "type": "choice",
+          "id": "pendulum-weight",
+          "prompt": "You swap the key for one that is twice as heavy. The time for one swing:",
+          "options": [
+            {
+              "id": "longer",
+              "text": "Gets longer",
+              "feedback": "Look at the formula. Is weight in it?"
+            },
+            {
+              "id": "same",
+              "text": "Stays the same"
+            },
+            {
+              "id": "shorter",
+              "text": "Gets shorter",
+              "feedback": "Look at the formula. Is weight in it?"
+            }
+          ],
+          "answer": "same",
+          "explain": "Gravity pulls harder on a heavier key, but the key is also harder to move. The two effects cancel."
+        },
+        {
+          "type": "explore",
+          "id": "pendulum-clock",
+          "prompt": "Make a pendulum that takes 2 seconds for one full swing, like the one in a grandfather clock.",
+          "sliders": [
+            {
+              "name": "L",
+              "label": "String length",
+              "min": 10,
+              "max": 150,
+              "step": 1,
+              "start": 30,
+              "unit": "cm"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "T",
+              "label": "One full swing",
+              "formula": "2 * pi * sqrt(L / 100 / 9.81)",
+              "unit": "s",
+              "decimals": 2
+            }
+          ],
+          "goals": [
+            {
+              "output": "T",
+              "min": 1.98,
+              "max": 2.02
+            }
+          ],
+          "hint": "A longer string swings more slowly.",
+          "explain": "It needs to be about 1 meter long, which is why those clocks are so tall."
+        },
+        {
+          "type": "number",
+          "id": "pendulum-double",
+          "prompt": "A 25 cm pendulum takes about 1 second. How long, in centimeters, for 2 seconds?",
+          "answer": 100,
+          "tolerance": 3,
+          "unit": "cm",
+          "hint": "The answer is not 50.",
+          "explain": "Twice the time needs four times the length, because of the square root."
+        }
+      ]
+    }
+  ]
+}

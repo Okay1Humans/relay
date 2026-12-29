@@ -1,0 +1,633 @@
+{
+  "format": 1,
+  "id": "everyday-engineering",
+  "version": 1,
+  "title": "The engineering behind everyday devices",
+  "summary": "Seven short days with things you already own: a flashlight, a phone, a microwave, headphones, a bike, a fridge, and a speaker you design yourself.",
+  "language": "en",
+  "level": "beginner",
+  "topics": [
+    "physics",
+    "engineering",
+    "electronics"
+  ],
+  "authors": [
+    "Relay project"
+  ],
+  "license": "CC-BY-4.0",
+  "notes": "Drafted with AI assistance (Claude) for the Relay pilot. The numbers are rounded, typical values chosen for teaching, not measurements of a particular product. Found a mistake? Tell your organizer.",
+  "days": [
+    {
+      "id": "flashlight",
+      "title": "Why an LED needs a resistor",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "An LED is picky. Below a certain voltage it stays dark. Just above it, the current shoots up and the LED burns out. A resistor in series keeps the current under control.\n\nThe LED uses up a nearly fixed voltage, about 2 V for a red one. The resistor gets whatever is left, and Ohm's law sets the current:\n\n> current = (supply voltage − LED voltage) ÷ resistance"
+        },
+        {
+          "type": "number",
+          "id": "led-left-over",
+          "prompt": "A red LED uses 2 V and runs from a 5 V USB supply. How many volts are left for the resistor?",
+          "answer": 3,
+          "tolerance": 0.01,
+          "unit": "V",
+          "explain": "5 V − 2 V = 3 V. In a series circuit the voltages across the parts add up to the supply."
+        },
+        {
+          "type": "explore",
+          "id": "led-pick-resistor",
+          "prompt": "Choose a resistor that keeps the LED between 10 and 15 mA: bright, but safe.",
+          "sliders": [
+            {
+              "name": "R",
+              "label": "Resistor",
+              "min": 50,
+              "max": 1000,
+              "step": 10,
+              "start": 50,
+              "unit": "Ω"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "I",
+              "label": "LED current",
+              "formula": "(5 - 2) / R * 1000",
+              "unit": "mA",
+              "decimals": 1
+            }
+          ],
+          "goals": [
+            {
+              "output": "I",
+              "min": 10,
+              "max": 15
+            }
+          ],
+          "hint": "More resistance means less current. Try a few hundred ohms.",
+          "explain": "Anything from 200 Ω to 300 Ω works. Engineers usually pick a common value in the range, such as 220 Ω, instead of an exact answer."
+        },
+        {
+          "type": "choice",
+          "id": "led-battery-swap",
+          "prompt": "You move the same LED and resistor from 5 V to a 9 V battery. What happens to the current?",
+          "options": [
+            {
+              "id": "same",
+              "text": "It stays the same",
+              "feedback": "The LED voltage barely changes, so the extra volts must go somewhere."
+            },
+            {
+              "id": "less-double",
+              "text": "It rises, but by less than double",
+              "feedback": "Look at the resistor's share, not the whole supply."
+            },
+            {
+              "id": "more-double",
+              "text": "It more than doubles"
+            }
+          ],
+          "answer": "more-double",
+          "hint": "Work out the volts left for the resistor in each case.",
+          "explain": "The resistor's share goes from 3 V to 7 V, so the current grows about 2.3 times, even though the supply did not even double."
+        }
+      ]
+    },
+    {
+      "id": "phone-battery",
+      "title": "What the numbers on a battery mean",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "Batteries are sold in milliamp-hours (mAh), which counts charge. What runs your phone is **energy**, in watt-hours (Wh). To convert, multiply by the battery's voltage:\n\n> energy (Wh) = charge (Ah) × voltage (V)"
+        },
+        {
+          "type": "number",
+          "id": "battery-energy",
+          "prompt": "A phone battery is labeled 5000 mAh at 3.85 V. How much energy does it hold?",
+          "answer": 19.25,
+          "tolerance": 0.15,
+          "unit": "Wh",
+          "hint": "5000 mAh is 5 Ah.",
+          "explain": "5 Ah × 3.85 V = 19.25 Wh. That would run a 10 W light bulb for almost two hours."
+        },
+        {
+          "type": "choice",
+          "id": "battery-power-bank",
+          "prompt": "A 10,000 mAh power bank does not fill a 5,000 mAh phone twice. What is the main reason?",
+          "options": [
+            {
+              "id": "fake",
+              "text": "The label must be fake",
+              "feedback": "It can be perfectly honest and this still happens."
+            },
+            {
+              "id": "convert",
+              "text": "Energy is lost while changing voltage and charging"
+            },
+            {
+              "id": "gravity",
+              "text": "The charge has to flow uphill",
+              "feedback": "Height has nothing to do with it."
+            }
+          ],
+          "answer": "convert",
+          "explain": "The bank stores energy at about 3.7 V, raises it to 5 V or more for the cable, and the phone lowers it again. Each step, and the charging itself, turns some energy into heat."
+        },
+        {
+          "type": "explore",
+          "id": "battery-last-longer",
+          "prompt": "Your phone has 19.25 Wh. Find settings that make it last at least 12 hours of use.",
+          "sliders": [
+            {
+              "name": "screen",
+              "label": "Screen power",
+              "min": 0.3,
+              "max": 2.5,
+              "step": 0.1,
+              "start": 1.5,
+              "unit": "W"
+            },
+            {
+              "name": "other",
+              "label": "Everything else",
+              "min": 0.4,
+              "max": 3,
+              "step": 0.1,
+              "start": 1.5,
+              "unit": "W"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "hours",
+              "label": "Time until empty",
+              "formula": "19.25 / (screen + other)",
+              "unit": "h",
+              "decimals": 1
+            }
+          ],
+          "goals": [
+            {
+              "output": "hours",
+              "min": 12,
+              "max": 30
+            }
+          ],
+          "hint": "What total power would use 19.25 Wh in 12 hours?",
+          "explain": "The total has to stay at 1.6 W or below. Whether you save it on the screen or elsewhere does not matter: the powers simply add."
+        }
+      ]
+    },
+    {
+      "id": "microwave",
+      "title": "How a microwave heats soup",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "A microwave oven fills a metal box with radio waves at about 2.45 GHz. The waves push water molecules back and forth, and that motion becomes heat.\n\nWarming water takes a known amount of energy: about **4.2 J for each gram and each degree Celsius**.\n\n> energy = 4.2 × grams × degrees"
+        },
+        {
+          "type": "number",
+          "id": "microwave-energy",
+          "prompt": "How much energy warms 250 g of water from 20 °C to 80 °C? Answer in kilojoules.",
+          "answer": 63,
+          "tolerance": 1,
+          "unit": "kJ",
+          "hint": "The temperature rises by 60 degrees. Divide joules by 1000.",
+          "explain": "4.2 × 250 × 60 = 63,000 J, or 63 kJ."
+        },
+        {
+          "type": "number",
+          "id": "microwave-time",
+          "prompt": "If 700 W actually reaches the water, how many seconds does that take?",
+          "answer": 90,
+          "tolerance": 2,
+          "unit": "s",
+          "hint": "One watt is one joule per second.",
+          "explain": "63,000 J ÷ 700 J per second = 90 s. A real oven takes longer, because the cup warms up too and some energy never reaches the water."
+        },
+        {
+          "type": "choice",
+          "id": "microwave-turntable",
+          "prompt": "Why does the plate turn?",
+          "options": [
+            {
+              "id": "mix",
+              "text": "To stir the food",
+              "feedback": "The food turns as one piece. Nothing gets mixed."
+            },
+            {
+              "id": "spots",
+              "text": "The waves form fixed hot and cold spots"
+            },
+            {
+              "id": "cool",
+              "text": "To keep the glass cool",
+              "feedback": "The glass mostly warms from the food sitting on it."
+            }
+          ],
+          "answer": "spots",
+          "explain": "Waves bounce off the walls and overlap into a pattern that stands still, with strong and weak places several centimeters apart. Turning the plate carries the food through both."
+        }
+      ]
+    },
+    {
+      "id": "headphones",
+      "title": "Silence made from sound",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "Noise-cancelling headphones listen to the noise around you and play a flipped copy of it. When a push from the noise meets an equal pull from the speaker, they cancel.\n\nIt only works if the copy has the right **size** and the right **timing**. Timing is measured in degrees: 360° is one full wave, so a perfectly flipped wave is 180° away."
+        },
+        {
+          "type": "explore",
+          "id": "headphones-cancel",
+          "prompt": "Set the copy so less than 10% of the noise is left.",
+          "sliders": [
+            {
+              "name": "phase",
+              "label": "Timing of the copy",
+              "min": 0,
+              "max": 360,
+              "step": 5,
+              "start": 90,
+              "unit": "°"
+            },
+            {
+              "name": "level",
+              "label": "Size of the copy",
+              "min": 0,
+              "max": 1.5,
+              "step": 0.05,
+              "start": 1,
+              "unit": "× the noise"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "left",
+              "label": "Noise left",
+              "formula": "100 * sqrt(max(0, 1 + level^2 + 2 * level * cos(phase * pi / 180)))",
+              "unit": "%",
+              "decimals": 0
+            }
+          ],
+          "goals": [
+            {
+              "output": "left",
+              "min": 0,
+              "max": 10
+            }
+          ],
+          "hint": "First find the timing where the noise is lowest, then adjust the size.",
+          "explain": "You need close to 180° and close to 1×. Being off by just 15° leaves about a quarter of the noise."
+        },
+        {
+          "type": "number",
+          "id": "headphones-delay",
+          "prompt": "The electronics react 0.1 ms late. For a 2000 Hz sound, how many degrees is that?",
+          "answer": 72,
+          "tolerance": 1,
+          "unit": "°",
+          "hint": "How long does one wave last? 1 ÷ 2000 seconds.",
+          "explain": "One wave at 2000 Hz lasts 0.5 ms. 0.1 ms is one fifth of it, and 360° ÷ 5 = 72°. That is far too late to cancel well."
+        },
+        {
+          "type": "choice",
+          "id": "headphones-low",
+          "prompt": "So which noise do they cancel best?",
+          "options": [
+            {
+              "id": "engine",
+              "text": "The low rumble of an airplane"
+            },
+            {
+              "id": "clap",
+              "text": "A sudden clap",
+              "feedback": "It is over before the electronics can react."
+            },
+            {
+              "id": "whistle",
+              "text": "A high whistle",
+              "feedback": "Its waves are so short that a tiny delay ruins the timing."
+            }
+          ],
+          "answer": "engine",
+          "explain": "At 100 Hz the same 0.1 ms delay is only 3.6°, so the copy still lines up. The rumble is also steady, which makes it easier to predict. High sounds are mostly blocked by the ear cushions."
+        }
+      ]
+    },
+    {
+      "id": "bicycle",
+      "title": "Gears trade speed for push",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "One turn of the pedals turns the front gear once. The chain moves the same number of teeth at the back, so a smaller rear gear spins more often:\n\n> wheel turns per pedal turn = front teeth ÷ rear teeth"
+        },
+        {
+          "type": "number",
+          "id": "bike-turns",
+          "prompt": "The front gear has 44 teeth and the rear gear has 11. How many times does the wheel turn for each pedal turn?",
+          "answer": 4,
+          "tolerance": 0.01,
+          "unit": "turns",
+          "explain": "44 ÷ 11 = 4."
+        },
+        {
+          "type": "explore",
+          "id": "bike-cruise",
+          "prompt": "The front gear has 44 teeth and each wheel turn covers 2.1 m. Ride at 19 to 21 km/h while pedaling a comfortable 75 to 90 turns per minute.",
+          "sliders": [
+            {
+              "name": "cadence",
+              "label": "Pedaling rate",
+              "min": 40,
+              "max": 120,
+              "step": 1,
+              "start": 60,
+              "unit": "turns/min"
+            },
+            {
+              "name": "rear",
+              "label": "Rear gear",
+              "min": 11,
+              "max": 34,
+              "step": 1,
+              "start": 14,
+              "unit": "teeth"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "speed",
+              "label": "Speed",
+              "formula": "cadence * 44 / rear * 2.1 * 60 / 1000",
+              "unit": "km/h",
+              "decimals": 1
+            },
+            {
+              "name": "pace",
+              "label": "Pedaling rate",
+              "formula": "cadence",
+              "unit": "turns/min",
+              "decimals": 0
+            }
+          ],
+          "goals": [
+            {
+              "output": "speed",
+              "min": 19,
+              "max": 21
+            },
+            {
+              "output": "pace",
+              "min": 75,
+              "max": 90
+            }
+          ],
+          "hint": "Fix the pedaling rate near 80 first, then change the rear gear.",
+          "explain": "Several pairs work, such as 80 turns per minute with 22 teeth. That is the point of gears: your legs keep a comfortable rate while the speed changes."
+        },
+        {
+          "type": "choice",
+          "id": "bike-hill",
+          "prompt": "You reach a steep hill. Which rear gear makes pedaling easiest?",
+          "options": [
+            {
+              "id": "small",
+              "text": "The smallest, 11 teeth",
+              "feedback": "That gives the most speed, but the hardest push."
+            },
+            {
+              "id": "large",
+              "text": "The largest, 34 teeth"
+            },
+            {
+              "id": "any",
+              "text": "It makes no difference",
+              "feedback": "Your work for the climb is similar, but the force on the pedals is not."
+            }
+          ],
+          "answer": "large",
+          "explain": "With 34 teeth the wheel turns only about 1.3 times per pedal turn. You move less for each turn, so each push can be lighter. You pay with more turns."
+        }
+      ]
+    },
+    {
+      "id": "fridge",
+      "title": "A fridge does not make cold",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "Heat never flows from cold to warm by itself. A fridge **pumps** it: it takes heat out of the inside and releases it from the back or underneath, into your kitchen.\n\nAll the electricity it uses turns into heat as well, so:\n\n> heat released = heat removed + electricity used"
+        },
+        {
+          "type": "number",
+          "id": "fridge-heat",
+          "prompt": "While its pump runs, a fridge uses 100 W and removes 300 W of heat from the inside. How much heat does it release into the kitchen?",
+          "answer": 400,
+          "tolerance": 1,
+          "unit": "W",
+          "explain": "300 W + 100 W = 400 W. Moving 300 W with only 100 W is possible because the fridge moves heat instead of creating it."
+        },
+        {
+          "type": "choice",
+          "id": "fridge-open",
+          "prompt": "It is a hot day. You leave the fridge door open to cool a closed kitchen. After a few hours the kitchen is:",
+          "options": [
+            {
+              "id": "cooler",
+              "text": "Cooler",
+              "feedback": "It is cooler right in front of the door, but follow the heat out the back."
+            },
+            {
+              "id": "same",
+              "text": "The same",
+              "feedback": "Close: the heat removed and put back does cancel. What about the electricity?"
+            },
+            {
+              "id": "warmer",
+              "text": "Warmer"
+            }
+          ],
+          "answer": "warmer",
+          "explain": "The heat it removes comes right back out, plus the heat from the electricity. An air conditioner works because its warm side is outdoors."
+        },
+        {
+          "type": "explore",
+          "id": "fridge-cycle",
+          "prompt": "Heat leaks in at about 50 W all the time. The pump removes 150 W, but only while it is on. Balance the leak, with no more than 3 starts per hour, because starting wears out the motor.",
+          "sliders": [
+            {
+              "name": "on",
+              "label": "Time on",
+              "min": 1,
+              "max": 30,
+              "step": 1,
+              "start": 5,
+              "unit": "min"
+            },
+            {
+              "name": "off",
+              "label": "Time off",
+              "min": 1,
+              "max": 60,
+              "step": 1,
+              "start": 5,
+              "unit": "min"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "cooling",
+              "label": "Average heat removed",
+              "formula": "150 * on / (on + off)",
+              "unit": "W",
+              "decimals": 0
+            },
+            {
+              "name": "starts",
+              "label": "Starts per hour",
+              "formula": "60 / (on + off)",
+              "unit": "",
+              "decimals": 1
+            }
+          ],
+          "goals": [
+            {
+              "output": "cooling",
+              "min": 48,
+              "max": 52
+            },
+            {
+              "output": "starts",
+              "min": 0,
+              "max": 3
+            }
+          ],
+          "hint": "50 W is one third of 150 W. So what share of the time should it be on?",
+          "explain": "The pump has to run one third of the time, in cycles of at least 20 minutes, such as 10 minutes on and 20 off. Your fridge does this by itself: its thermostat allows the temperature to drift a little so the pump can rest."
+        }
+      ]
+    },
+    {
+      "id": "design-speaker",
+      "title": "Design your own speaker",
+      "minutes": 15,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "The last day is a design job. A portable speaker has to be loud, last long, and be light. You cannot have the most of all three.\n\nLoudness is measured in decibels. **Every doubling of power adds about 3 dB**, and people need about 10 dB more before something sounds twice as loud."
+        },
+        {
+          "type": "number",
+          "id": "speaker-decibels",
+          "prompt": "A speaker makes 90 dB with 4 W. About how loud is it with 8 W?",
+          "answer": 93,
+          "tolerance": 0.2,
+          "unit": "dB",
+          "explain": "Doubling the power adds about 3 dB. That is a small, but noticeable, change for twice the battery drain."
+        },
+        {
+          "type": "explore",
+          "id": "speaker-design",
+          "prompt": "Build a speaker that reaches 90 dB, plays for 8 hours, and weighs no more than 450 g.",
+          "sliders": [
+            {
+              "name": "P",
+              "label": "Sound power setting",
+              "min": 0.5,
+              "max": 10,
+              "step": 0.25,
+              "start": 8,
+              "unit": "W"
+            },
+            {
+              "name": "B",
+              "label": "Battery",
+              "min": 5,
+              "max": 60,
+              "step": 1,
+              "start": 20,
+              "unit": "Wh"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "loud",
+              "label": "Loudness at 1 m",
+              "formula": "85 + 10 * log10(P)",
+              "unit": "dB",
+              "decimals": 1
+            },
+            {
+              "name": "hours",
+              "label": "Playing time",
+              "formula": "0.85 * B / (P + 0.5)",
+              "unit": "h",
+              "decimals": 1
+            },
+            {
+              "name": "mass",
+              "label": "Total weight",
+              "formula": "250 + 5 * B",
+              "unit": "g",
+              "decimals": 0
+            }
+          ],
+          "goals": [
+            {
+              "output": "loud",
+              "min": 90,
+              "max": 100
+            },
+            {
+              "output": "hours",
+              "min": 8,
+              "max": 100
+            },
+            {
+              "output": "mass",
+              "min": 0,
+              "max": 450
+            }
+          ],
+          "hint": "Lower the power until the loudness is just enough. Then add only as much battery as you need.",
+          "explain": "Only a narrow set of designs works: about 3.25 to 3.75 W with a battery of 36 to 40 Wh. The model assumes 85 dB at 1 W, 0.5 W for the electronics, 15% losses, and 5 g of battery per Wh. Change one of those and the answer moves, which is how real design reviews go."
+        },
+        {
+          "type": "choice",
+          "id": "speaker-next",
+          "prompt": "Your team wants it twice as loud to the ear, with the same playing time. What does that cost?",
+          "options": [
+            {
+              "id": "two",
+              "text": "About twice the sound power",
+              "feedback": "Twice the power is only 3 dB."
+            },
+            {
+              "id": "ten",
+              "text": "About ten times the sound power"
+            },
+            {
+              "id": "none",
+              "text": "Nothing, just turn it up",
+              "feedback": "Turning it up is exactly what uses the power."
+            }
+          ],
+          "answer": "ten",
+          "explain": "Twice as loud to the ear is about 10 dB, and 10 dB is ten times the power. A more efficient speaker is usually a better answer than a bigger battery."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+pyulog>=1.4
+numpy
+certifi
+boto3
+moto[server,kinesis]>=5.2
+pyspark>=4,<5
+pytest
+-e ../server[dev]

@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "version": 1,
+  "level": "beginner",
+  "topics": [
+    "physics",
+    "template"
+  ],
+  "authors": [
+    "Relay project"
+  ],
+  "license": "CC0-1.0",
+  "id": "starter-zh",
+  "title": "入门示例：单摆",
+  "summary": "一天的小挑战，用到了每一种题型。可以直接复制，改成你自己的内容。",
+  "language": "zh",
+  "adapted_from": "starter v1, Relay project, CC0-1.0",
+  "notes": "由 AI（Claude）协助起草并翻译，供 Relay 试点使用。发现错误请告诉组织者。",
+  "days": [
+    {
+      "id": "pendulum",
+      "title": "单摆的节奏由什么决定？",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "body": "把一把钥匙挂在绳子上，让它小幅摆动。每来回一次，用的时间都一样。\n\n> 时间 = 2π × √(绳长 ÷ 重力加速度)"
+        },
+        {
+          "type": "choice",
+          "id": "pendulum-weight",
+          "prompt": "换成两倍重的钥匙，来回一次的时间会：",
+          "options": [
+            {
+              "id": "longer",
+              "text": "变长",
+              "feedback": "看看公式，里面有重量吗？"
+            },
+            {
+              "id": "same",
+              "text": "不变"
+            },
+            {
+              "id": "shorter",
+              "text": "变短",
+              "feedback": "看看公式，里面有重量吗？"
+            }
+          ],
+          "answer": "same",
+          "explain": "钥匙越重，受到的重力越大，但也越难被推动，两种影响正好抵消。"
+        },
+        {
+          "type": "explore",
+          "id": "pendulum-clock",
+          "prompt": "调出一个来回一次用 2 秒的单摆，就像老式座钟里的那种。",
+          "sliders": [
+            {
+              "name": "L",
+              "label": "绳长",
+              "min": 10,
+              "max": 150,
+              "step": 1,
+              "start": 30,
+              "unit": "厘米"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "T",
+              "label": "来回一次",
+              "formula": "2 * pi * sqrt(L / 100 / 9.81)",
+              "unit": "秒",
+              "decimals": 2
+            }
+          ],
+          "goals": [
+            {
+              "output": "T",
+              "min": 1.98,
+              "max": 2.02
+            }
+          ],
+          "hint": "绳子越长，摆得越慢。",
+          "explain": "大约需要 1 米长，所以座钟才那么高。"
+        },
+        {
+          "type": "number",
+          "id": "pendulum-double",
+          "prompt": "25 厘米的单摆来回一次约 1 秒。要变成 2 秒，绳长要多少厘米？",
+          "answer": 100,
+          "tolerance": 3,
+          "unit": "厘米",
+          "hint": "答案不是 50。",
+          "explain": "时间变成 2 倍，绳长要变成 4 倍，因为公式里有平方根。"
+        }
+      ]
+    }
+  ]
+}

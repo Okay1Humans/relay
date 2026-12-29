@@ -1,0 +1,60 @@
+{
+  "when": "2026-12-29T14:40:32+00:00",
+  "machine": "macOS-26.5.2-arm64-arm-64bit",
+  "workers": 64,
+  "cpus": 10,
+  "people": 1000,
+  "stored_answers": 20000,
+  "seconds": 1.5,
+  "rounds": 1,
+  "results": {
+    "open a challenge": {
+      "requests": 64,
+      "failed": 80,
+      "per_second": 2.12468025427501,
+      "p50": 30077.84179202281,
+      "p95": 30119.42933255341,
+      "p99": 30119.857856770977,
+      "workers": 64,
+      "p95_rounds": [
+        30119.4
+      ]
+    },
+    "send 1 answer": {
+      "requests": 64,
+      "failed": 80,
+      "per_second": 2.124232886546798,
+      "p50": 30074.38129140064,
+      "p95": 30125.19192660693,
+      "p99": 30126.125410827808,
+      "workers": 64,
+      "p95_rounds": [
+        30125.2
+      ]
+    },
+    "send 10 answers saved offline": {
+      "requests": 64,
+      "failed": 80,
+      "per_second": 2.12226018151841,
+      "p50": 30071.376707870513,
+      "p95": 30151.99142752681,
+      "p99": 30152.144715818577,
+      "workers": 64,
+      "p95_rounds": [
+        30152.0
+      ]
+    },
+    "organizer dashboard": {
+      "requests": 76,
+      "failed": 0,
+      "per_second": 49.82643655485184,
+      "p50": 40.09725013747811,
+      "p95": 42.443095543421805,
+      "p99": 43.897299277596176,
+      "workers": 2,
+      "p95_rounds": [
+        42.4
+      ]
+    }
+  }
+}

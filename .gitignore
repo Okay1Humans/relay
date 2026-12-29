@@ -1,0 +1,16 @@
+.venv/
+.pgdata/
+backups/
+.env
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+flights/raw/
+flights/work/
+flights/.tools/
+server/bench/__pycache__/
+box/out/

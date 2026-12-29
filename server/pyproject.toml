@@ -1,0 +1,23 @@
+[project]
+name = "relay-server"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "psycopg[binary,pool]>=3.2"]
+
+[project.optional-dependencies]
+# pgserver bundles a real PostgreSQL, for local development, tests and the offline box.
+box = ["pgserver>=0.1.4"]
+dev = ["pgserver>=0.1.4", "pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["relay"]
+
+[tool.setuptools.package-data]
+relay = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
