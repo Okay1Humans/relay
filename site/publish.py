@@ -9,11 +9,13 @@ import gzip
 import json
 import os
 import shutil
+import ssl
 import subprocess
 import sys
 import urllib.request
 from pathlib import Path
 
+import certifi
 import psycopg
 from psycopg.rows import dict_row
 
@@ -45,11 +47,10 @@ def main() -> None:
         write(out / "data" / "challenges" / f"{code}.json",
               {"code": code, "title": pack.title, "organizer": pack.authors[0], "closed_at": None, "pack": pack.model_dump(exclude_none=True)})
         practice.append({"code": code, "title": pack.title, "language": pack.language, "days": len(pack.days)})
-    try:  # publishing the site must not lose the history of its flags
-        with urllib.request.urlopen(f"{ADDRESS}data/config.json", timeout=20) as reply:
-            changes = json.load(reply).get("changes", [])
-    except OSError:
-        changes = []
+    # Publishing the site must not lose the history of its flags, so stop if it cannot be read.
+    trust = ssl.create_default_context(cafile=certifi.where())
+    with urllib.request.urlopen(f"{ADDRESS}data/config.json", timeout=20, context=trust) as reply:
+        changes = json.load(reply).get("changes", [])
     write(out / "data" / "config.json", {"invite_required": False, "flags": json.loads((ROOT / "site" / "flags.json").read_text()),
                                          "changes": changes, "practice": practice})
 
