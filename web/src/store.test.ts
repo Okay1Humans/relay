@@ -1,6 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import vectors from "../../packs/expr-vectors.json";
 import { evaluate } from "./expr";
+import { search } from "./online";
 import { grade, parseNumber, quizFor, type Pack } from "./pack";
 
 class MemoryStorage {
@@ -205,4 +206,11 @@ test("being rate limited keeps answers and the saved copy", async () => {
   expect(store.syncState("ABC")).toBe("waiting");
   expect(store.pending("ABC")).toHaveLength(1);
   expect((await store.open("ABC")).title).toBe("T");
+});
+
+test("the public site searches flights the way the server does", () => {
+  const f = (flight: string, description: string, losses_air = 0) => ({ flight, description, losses_air, losses_ground: 0, losses_off: 0, failsafes: [] });
+  const all = [f("a", "Offboard. Manual control lost", 1), f("b", "Stabilized"), f("c", "Offboard")];
+  const ids = (words: string, where = "") => search(all, words, where).flights.map((x) => x.flight);
+  expect([ids(""), ids("OFFBOARD"), ids("lost offboard"), ids("offboard", "air"), ids("%")]).toEqual([["a", "b", "c"], ["a", "c"], ["a"], ["a"], []]);
 });

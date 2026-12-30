@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "./api";
 import { FlightChart, type Curve } from "./FlightChart";
+import { NO_SERVER } from "./online";
 import { allSaved, deviceId } from "./store";
 import twice from "./twice.json";
 import { Link, navigate, useTitle } from "./ui";
 
+const CODE = "https://github.com/Okay1Humans/relay";
 type Practice = { code: string; title: string; language: string; days: number };
 const before = (points: number[][]) => points.filter((p) => p[0]! <= 0.2) as [number, number][];
 
@@ -70,6 +72,12 @@ export function Front() {
             <Link to={`/c/${s.code}`}><strong lang={s.pack.language}>{s.title}</strong><span>{s.organizer}</span></Link></li>)}</ul></>}
         </div>
         <div>
+          {NO_SERVER ? <>
+            <h2>For a class or club</h2>
+            <p>Run your own copy to give your group a code and see where they get stuck. It also works in a room without internet.</p>
+            <p><a href={CODE} target="_blank" rel="noopener noreferrer">Get it on GitHub</a></p>
+            <p>On this page, answers stay in your browser. Nobody else sees them.</p>
+          </> : <>
           <form onSubmit={go} className="join">
             <label htmlFor="code">Got a code from someone?</label>
             <div><input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="K7MPQ2" autoComplete="off" autoCapitalize="characters" required />
@@ -77,9 +85,10 @@ export function Front() {
           </form>
           <p>Answers are kept on your phone and sent when it finds a connection, so a basement classroom is fine.</p>
           <p><Link to="/organize">Run one for your own class or club</Link></p>
+          </>}
         </div>
       </section>
-      <footer>Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. Relay's code and lessons were written with AI assistance.</footer>
+      <footer>Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. Relay's code and lessons were written with AI assistance. No drone pilot or teacher has reviewed the lessons yet. <a href={CODE} target="_blank" rel="noopener noreferrer">Code and methods</a></footer>
     </main>
   );
 }

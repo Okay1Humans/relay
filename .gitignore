@@ -14,3 +14,4 @@ flights/work/
 flights/.tools/
 server/bench/__pycache__/
 box/out/
+site/out/

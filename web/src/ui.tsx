@@ -1,14 +1,18 @@
 import { Fragment, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
+// The public site lives in a folder of its address, "/relay/". Inside the app every path starts at "/".
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const here = () => (location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname) || "/";
+
 export function navigate(path: string) {
-  history.pushState(null, "", path);
+  history.pushState(null, "", BASE + path);
   dispatchEvent(new PopStateEvent("popstate"));
   scrollTo(0, 0);
 }
 export function usePath() {
-  const [path, setPath] = useState(location.pathname);
+  const [path, setPath] = useState(here);
   useEffect(() => {
-    const update = () => setPath(location.pathname);
+    const update = () => setPath(here());
     addEventListener("popstate", update);
     return () => removeEventListener("popstate", update);
   }, []);
@@ -20,7 +24,7 @@ export function Link({ to, className, children }: { to: string; className?: stri
     e.preventDefault();
     navigate(to);
   };
-  return <a href={to} className={className} onClick={click}>{children}</a>;
+  return <a href={BASE + to} className={className} onClick={click}>{children}</a>;
 }
 export function useTitle(title: string) {
   useEffect(() => { document.title = title; }, [title]);

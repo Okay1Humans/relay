@@ -4,9 +4,11 @@ On 19 October 2020 a drone lost its radio twice, ten minutes apart. Its settings
 
 Relay turns recordings like these into short challenges. You see a real flight up to the moment it went wrong, decide what happens next, and then see what did. It works on a phone with a bad connection, because the places where people fly drones often have one.
 
+**[Try it](https://okay1humans.github.io/relay/)**
+
 ![Two flights up to the moment the radio was lost](docs/front-page.png)
 
-**Status:** works on one computer. Not online, and no real group has used it yet.
+**Status:** the public site has the challenges and all 371 flights, and runs entirely in the visitor's browser. Codes for groups, the organizer dashboard and feature flags need the server, which is not online. No real group has used it yet.
 
 ## What we found in 371 flights
 
@@ -45,13 +47,14 @@ Then open http://localhost:5300. For a computer without internet, see [the box](
 | [`server/`](server/) | The API and database |
 | [`web/`](web/) | The site, including the part that saves answers without a connection |
 | [`packs/`](packs/) | The challenges: Lost link and AP Calculus, each in English and Chinese |
+| [`site/`](site/) | Makes the public site: plain files, saved from a real server |
 | [`box/`](box/) | Everything in one file, for places with no internet |
 | [`docs/engineering.md`](docs/engineering.md) | What was slow, what locked up, what was measured |
 | [`SKILLS.md`](SKILLS.md) | Which technique is used where, and how far it was tested |
 
 ## Privacy
 
-Relay stores a nickname and answers, and asks for no name, email or birthday. "Leave and delete my data" removes a person from the server and the device.
+The public site sends no answers anywhere. They stay in the visitor's browser. A Relay server stores a nickname and answers, and asks for no name, email or birthday. "Leave and delete my data" removes a person from the server and the device.
 
 ## Credits
 

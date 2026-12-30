@@ -1,10 +1,11 @@
 // Keeps the app itself available offline. Answers and packs live in localStorage (src/store.ts);
 // API calls are never cached here.
-const CACHE = "relay-shell-v2";
+const HOME = new URL(self.registration.scope).pathname; // "/" on a server, "/relay/" on the public site
+const CACHE = "relay-shell-v3";
 
 async function saveShell() {
   const cache = await caches.open(CACHE);
-  const page = await fetch("/", { cache: "no-cache" });
+  const page = await fetch(HOME, { cache: "no-cache" });
   if (!page.ok) throw new Error("could not load the app shell");
   const html = await page.clone().text();
   const assets = [...html.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1]);
@@ -14,7 +15,7 @@ async function saveShell() {
     const css = await (await cache.match(path)).text();
     await cache.addAll([...css.matchAll(/url\((\/[^)]+latin-standard[^)]+)\)/g)].map((m) => m[1]));
   }
-  await cache.put("/", page); // last, so a half-saved version is never the one served
+  await cache.put(HOME, page); // last, so a half-saved version is never the one served
 }
 
 self.addEventListener("install", (event) => event.waitUntil(saveShell().then(() => self.skipWaiting())));
@@ -24,7 +25,7 @@ self.addEventListener("activate", (event) => event.waitUntil(
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname === "/docs" || url.pathname === "/openapi.json") return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith(`${HOME}data/`) || url.pathname === "/docs" || url.pathname === "/openapi.json") return;
   if (event.request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -34,7 +35,7 @@ self.addEventListener("fetch", (event) => {
           return live;
         }
       } catch {}
-      return (await caches.match("/")) ?? Response.error();
+      return (await caches.match(HOME)) ?? Response.error();
     })());
     return;
   }
@@ -42,7 +43,7 @@ self.addEventListener("fetch", (event) => {
     const saved = await caches.match(event.request);
     if (saved) return saved;
     const live = await fetch(event.request);
-    if (live.ok && url.pathname.startsWith("/assets/")) {
+    if (live.ok && url.pathname.startsWith(`${HOME}assets/`)) {
       const copy = live.clone();
       event.waitUntil(caches.open(CACHE).then((c) => c.put(event.request, copy)));
     }

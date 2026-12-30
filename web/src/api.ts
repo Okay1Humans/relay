@@ -1,12 +1,10 @@
-export class ApiError extends Error {
-  constructor(public status: number, public code: string, message: string, public details: string[] = []) {
-    super(message);
-  }
-}
-/** No answer at all: offline, server down, or timed out. */
-export class NetworkError extends Error {}
+import { ApiError, NetworkError } from "./network";
+import { answer, NO_SERVER } from "./online";
+
+export { ApiError, NetworkError };
 
 export async function api<T>(path: string, options: { method?: string; key?: string; device?: string; body?: unknown } = {}): Promise<T> {
+  if (NO_SERVER) return (await answer(path, options.body)) as T;
   let response: Response;
   try {
     response = await fetch("/api" + path, {

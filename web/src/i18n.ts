@@ -1,3 +1,5 @@
+import { NO_SERVER } from "./online";
+
 const en = {
   day: "Day", min: "min", by: "Run by", days: "days", join: "Join", nickname: "Nickname",
   nicknameHelp: "The organizer sees this. Use a nickname, not your full name.",
@@ -41,6 +43,17 @@ const zh: Strings = {
   beforeSaved: "起点小测已保存。完成结束小测后可以看到分数。",
   youWent: "答对题数：之前和之后", dontKnow: "还不会", youSaid: "你的答案", answerIs: "正确答案",
 };
-export const strings = (language: string): Strings => (language.startsWith("zh") ? zh : en);
+// Without a server nothing is sent and nobody else sees the answers, so these lines change.
+const enAlone: Partial<Strings> = {
+  joinNote: "No account, no sign-up. Your answers stay in this browser and nobody else sees them.", saved: "Saved in this browser",
+  waiting: "Saved in this browser", sending: "Saved in this browser", by: "By", leave: "Delete my answers",
+  leaveAsk: "Delete your answers from this browser? This cannot be undone.",
+};
+const zhAlone: Partial<Strings> = {
+  joinNote: "不用注册。答案只保存在这个浏览器里，别人看不到。", saved: "已保存在此浏览器", waiting: "已保存在此浏览器", sending: "已保存在此浏览器",
+  by: "作者：", leave: "删除我的答案", leaveAsk: "从这个浏览器中删除你的答案？删除后无法恢复。",
+};
+export const strings = (language: string): Strings =>
+  language.startsWith("zh") ? { ...zh, ...(NO_SERVER ? zhAlone : {}) } : { ...en, ...(NO_SERVER ? enAlone : {}) };
 export const dayLabel = (language: string, n: number) => (language.startsWith("zh") ? `第 ${n} 天` : `Day ${n}`);
 export type { Strings };

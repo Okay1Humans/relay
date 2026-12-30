@@ -4,6 +4,7 @@ import { dayLabel, strings, type Strings } from "./i18n";
 import { FlightChart } from "./FlightChart";
 import { exercisesOf, type Day, type Phase, type TraceBlock } from "./pack";
 import { QuizPage } from "./Quiz";
+import { NO_SERVER } from "./online";
 import * as store from "./store";
 import { Link, Markdown, navigate, useTitle } from "./ui";
 
@@ -80,10 +81,11 @@ function Overview({ saved, t }: { saved: store.Saved; t: Strings }) {
       {saved.closed && <p className="notice">{t.ended}</p>}
       {!me && !saved.closed && (
         <form className="join" onSubmit={join}>
+          {NO_SERVER ? <button type="button" className="primary" onClick={() => store.join(saved.code, "\u200b")}>{t.start}</button> : <>
           <label htmlFor="nickname">{t.nickname}</label>
           <div><input id="nickname" value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={30} required autoComplete="off" />
-            <button className="primary">{t.join}</button></div>
-          <p>{t.nicknameHelp} {t.joinNote}</p>
+            <button className="primary">{t.join}</button></div></>}
+          <p>{!NO_SERVER && t.nicknameHelp} {t.joinNote}</p>
         </form>
       )}
       {before === "open" ? <div className="quizstart">
