@@ -25,7 +25,7 @@ from starlette.datastructures import Headers, MutableHeaders
 
 from . import db, flights, limits
 from .flags import flags_for
-from .metrics import challenge_metrics
+from .metrics import challenge_metrics, person
 from .packs import Exercise, Pack, canonical, digest, grade
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -492,6 +492,15 @@ def create_app(url: str | None = None, web_dist: Path | None = None, invite: str
         info = {k: challenge[k] for k in ("id", "code", "title", "pack_id", "pack_version", "is_test",
                                           "created_at", "closed_at")}
         return {"challenge": info, "pack_title": pack.title, **challenge_metrics(conn, challenge, pack)}
+
+    @app.get("/api/organizer/challenges/{challenge_id}/people/{participant_id}")
+    @transaction
+    def one_person(challenge_id: int, participant_id: UUID, organizer: Organizer, conn: Conn):
+        challenge = own_challenge(conn, organizer, challenge_id)
+        found = person(conn, challenge, load_pack(conn, challenge["pack_id"], challenge["pack_version"])[0], participant_id)
+        if not found:
+            raise ApiError(404, "no_person", "Nobody with that number is in this challenge.")
+        return found
 
     @app.get("/api/organizer/challenges/{challenge_id}/answers.csv")
     @transaction

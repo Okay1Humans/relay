@@ -151,3 +151,25 @@ def test_translations_have_the_same_math(name):
 
     en, zh = (json.loads((PACKS / f"{name}{suffix}" / "pack.json").read_text(encoding="utf-8")) for suffix in ("", "-zh"))
     assert skeleton([en["days"], en.get("quiz")]) == skeleton([zh["days"], zh.get("quiz")])
+
+
+def test_one_persons_page(client, organizer):
+    from conftest import Organizer
+    pack = quiz_pack()
+    challenge = organizer.launch(pack)
+    sam = Participant(client, challenge["code"], "Sam")
+    take(sam, pack, "before", 2, HOURS[4])
+    sam.sync(answer("pick", "a", HOURS[3]), answer("pick", "a", HOURS[2]), answer("pick", "b", HOURS[1]), answer("tune", {"x": 1}))
+    base = f"/api/organizer/challenges/{challenge['id']}/people/"
+    page = client.get(base + sam.id, headers=organizer.headers).json()
+    assert (page["nickname"], page["quiz"]) == ("Sam", {"questions": 3, "before": 2, "after": None})
+    pick, count, tune = (e for d in page["days"] for e in d["exercises"])
+    assert (pick["attempts"], pick["solved"], pick["wrong"]) == (3, True, ["A"])
+    assert (count["attempts"], count["solved"]) == (0, False)
+    assert (tune["attempts"], tune["solved"], tune["wrong"]) == (1, False, ["x = 1"])
+    assert organizer.dashboard(challenge)["participants"][0]["id"] == sam.id
+    # Not through someone else's key, and not through another challenge of the same organizer.
+    assert client.get(base + sam.id, headers=Organizer(client).headers).status_code == 404
+    other = organizer.launch()
+    assert client.get(f"/api/organizer/challenges/{other['id']}/people/{sam.id}", headers=organizer.headers).status_code == 404
+    assert client.get(base + sam.id, headers=sam.headers).status_code == 401

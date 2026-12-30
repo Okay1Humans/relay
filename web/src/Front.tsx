@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "./api";
 import { FlightChart, type Curve } from "./FlightChart";
 import { NO_SERVER } from "./online";
-import { allSaved, deviceId } from "./store";
+import { allSaved, deviceId, isDone } from "./store";
 import twice from "./twice.json";
 import { Link, navigate, useTitle } from "./ui";
 
@@ -13,18 +13,6 @@ const before = (points: number[][]) => points.filter((p) => p[0]! <= 0.2) as [nu
 export function Front() {
   useTitle("Relay: real flights, real failures");
   const [guess, setGuess] = useState<"flies" | "lands" | null>(null);
-  const [code, setCode] = useState("");
-  const [practice, setPractice] = useState<Practice[]>([]);
-  // Extra, so a failure or an older server simply shows nothing.
-  useEffect(() => { api<{ practice?: Practice[] }>("/config", { device: deviceId() }).then((c) => setPractice(c.practice ?? []), () => {}); }, []);
-  const mine = allSaved();
-  const open = practice.filter((p) => !mine.some((m) => m.code === p.code));
-  const go = (e: FormEvent) => {
-    e.preventDefault();
-    // People paste the whole link as often as the code.
-    const clean = (code.match(/\/c\/([A-Za-z0-9]+)/)?.[1] ?? code).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
-    if (clean) navigate(`/c/${clean}`);
-  };
   const points = (key: "flies" | "lands") => (guess ? (twice[key].points as [number, number][]) : before(twice[key].points));
   const curves: Curve[] = [{ points: points("lands"), color: "var(--ink)" }, { points: points("flies"), color: "var(--blue)" }];
   return (
@@ -53,43 +41,83 @@ export function Front() {
         </figure>
       </section>
 
-      <section className="alarms">
-        <h2>We looked for more, and found eleven.</h2>
-        <p className="lead">371 real flights, 12 hours. Eleven times the log says <q>manual control lost</q>.</p>
-        <ol className="tally">
-          <li className="off"><span aria-hidden="true">{"●".repeat(8)}</span><b>8</b> after the motors had stopped. The likeliest reason is a pilot putting the remote away.</li>
-          <li className="ground"><span aria-hidden="true">●</span><b>1</b> on the ground, while the drone's own sensor insisted it was flying.</li>
-          <li className="air"><span aria-hidden="true">●●</span><b>2</b> in the air. The two you just saw.</li>
-        </ol>
-        <Link to="/flights" className="button">Look through all 371 flights</Link>
-      </section>
+      <ul className="list pages doors">
+        <li><Link to="/challenges"><strong>Challenges</strong><span>Real drone flights and AP Calculus, a few minutes a day.</span></Link></li>
+        <li><Link to="/alarms"><strong>Eleven alarms</strong><span>What we found in 371 flights, and why most of it was nothing.</span></Link></li>
+        <li><Link to="/flights"><strong>Flights</strong><span>Every recording, with the drone's own messages.</span></Link></li>
+        <li><Link to={NO_SERVER ? "/classes" : "/organize"}><strong>For classes</strong><span>Run a challenge for your group and see where they get stuck.</span></Link></li>
+      </ul>
+      <Credits />
+    </main>
+  );
+}
 
-      <section className="doors">
-        <div>
-          {open.length > 0 && <><h2>Try one yourself</h2>
-            <ul className="list">{open.map((p) => <li key={p.code}><Link to={`/c/${p.code}`}><strong lang={p.language}>{p.title}</strong><span>{p.days} short {p.days === 1 ? "day" : "days"}</span></Link></li>)}</ul></>}
-          {mine.length > 0 && <><h2>Started on this device</h2><ul className="list">{mine.map((s) => <li key={s.code}>
-            <Link to={`/c/${s.code}`}><strong lang={s.pack.language}>{s.title}</strong><span>{s.organizer}</span></Link></li>)}</ul></>}
-        </div>
-        <div>
-          {NO_SERVER ? <>
-            <h2>For a class or club</h2>
-            <p>Run your own copy to give your group a code and see where they get stuck. It also works in a room without internet.</p>
-            <p><Link to="/demo">See the organizer's page with a simulated class</Link></p>
-            <p><a href={CODE} target="_blank" rel="noopener noreferrer">Get it on GitHub</a></p>
-            <p>On this page, answers stay in your browser. Nobody else sees them.</p>
-          </> : <>
-          <form onSubmit={go} className="join">
-            <label htmlFor="code">Got a code from someone?</label>
-            <div><input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="K7MPQ2" autoComplete="off" autoCapitalize="characters" required />
-              <button>Open</button></div>
-          </form>
-          <p>Answers are kept on your phone and sent when it finds a connection, so a basement classroom is fine.</p>
-          <p><Link to="/organize">Run one for your own class or club</Link></p>
-          </>}
-        </div>
-      </section>
+function Credits() {
+  return (
       <footer>Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. Relay's code and lessons were written with AI assistance. No drone pilot or teacher has reviewed the lessons yet. <a href={CODE} target="_blank" rel="noopener noreferrer">Code and methods</a></footer>
+  );
+}
+
+export function Alarms() {
+  useTitle("Eleven alarms · Relay");
+  return (
+    <main className="medium">
+      <Link to="/" className="back">← Front page</Link>
+      <h1>Eleven alarms, two problems</h1>
+      <p className="lead">In 371 real flights, 12 hours in all, the log says <q>manual control lost</q> eleven times.</p>
+      <ol className="tally">
+        <li className="off"><span aria-hidden="true">{"●".repeat(8)}</span><b>8</b> after the motors had stopped. The likeliest reason is a pilot putting the remote away.</li>
+        <li className="ground"><span aria-hidden="true">●</span><b>1</b> on the ground, while the drone's own sensor insisted it was flying.</li>
+        <li className="air"><span aria-hidden="true">●●</span><b>2</b> in the air: the same drone, ten minutes apart.</li>
+      </ol>
+      <p><Link to="/flights" className="button">See the flights</Link></p>
+    </main>
+  );
+}
+
+export function Classes() {
+  useTitle("For classes · Relay");
+  return (
+    <main className="medium">
+      <Link to="/" className="back">← Front page</Link>
+      <h1>For a class or club</h1>
+      <p className="lead">Give your group a code, and see which questions stop them.</p>
+      <ul className="list pages">
+        <li><Link to="/demo"><strong>Look at an example class</strong><span>Forty made-up students and what their organizer sees.</span></Link></li>
+        <li><a href={CODE} target="_blank" rel="noopener noreferrer"><strong>Run your own copy</strong><span>Free, on GitHub. It also works in a room without internet.</span></a></li>
+      </ul>
+      <p className="help">On this website, answers stay in each visitor's browser. Codes and class results need your own copy.</p>
+    </main>
+  );
+}
+
+export function Challenges() {
+  useTitle("Challenges · Relay");
+  const [code, setCode] = useState("");
+  const [practice, setPractice] = useState<Practice[]>([]);
+  // Extra, so a failure or an older server simply shows nothing.
+  useEffect(() => { api<{ practice?: Practice[] }>("/config", { device: deviceId() }).then((c) => setPractice(c.practice ?? []), () => {}); }, []);
+  const mine = allSaved();
+  const open = practice.filter((p) => !mine.some((m) => m.code === p.code));
+  const go = (e: FormEvent) => {
+    e.preventDefault();
+    // People paste the whole link as often as the code.
+    const clean = (code.match(/\/c\/([A-Za-z0-9]+)/)?.[1] ?? code).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+    if (clean) navigate(`/c/${clean}`);
+  };
+  return (
+    <main className="medium">
+      <Link to="/" className="back">← Front page</Link>
+      <h1>Challenges</h1>
+      {!NO_SERVER && <form onSubmit={go} className="join">
+        <label htmlFor="code">Got a code from someone?</label>
+        <div><input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="K7MPQ2" autoComplete="off" autoCapitalize="characters" required />
+          <button>Open</button></div>
+      </form>}
+      {mine.length > 0 && <><h2>Started on this device</h2><ul className="list pages">{mine.map((s) => <li key={s.code}>
+        <Link to={`/c/${s.code}`}><strong lang={s.pack.language}>{s.title}</strong><span>{s.pack.days.filter((d) => isDone(s, d)).length} of {s.pack.days.length} days done</span></Link></li>)}</ul></>}
+      {open.length > 0 && <>{mine.length > 0 && <h2>Not started</h2>}
+        <ul className="list pages">{open.map((p) => <li key={p.code}><Link to={`/c/${p.code}`}><strong lang={p.language}>{p.title}</strong><span>{p.days} short {p.days === 1 ? "day" : "days"}{p.language.startsWith("zh") && ", in Chinese"}</span></Link></li>)}</ul></>}
     </main>
   );
 }

@@ -8,6 +8,48 @@ from .packs import Exercise, Pack
 LATE_SECONDS = 120  # an answer arriving later than this was probably given offline
 
 
+def labels(pack: Pack):
+    """Answers in words: the text of a choice, the settings of sliders."""
+    options = {e.id: {o.id: o.text for o in e.options} for e in pack.exercises() if e.type == "choice"}
+
+    def label(exercise_id: str, answer) -> str:
+        if isinstance(answer, dict):
+            return ", ".join(f"{name} = {value:g}" for name, value in answer.items())
+        if isinstance(answer, float) and answer.is_integer():
+            answer = int(answer)
+        return options.get(exercise_id, {}).get(answer) or f"{answer}"
+    return label
+
+
+def person(conn: Connection, challenge: dict, pack: Pack, participant_id) -> dict | None:
+    """One participant's page: what they solved, and what they answered where they are still stuck."""
+    who = conn.execute("SELECT id, nickname, joined_at FROM participants WHERE id = %s AND challenge_id = %s",
+                       (participant_id, challenge["id"])).fetchone()
+    if not who:
+        return None
+    label, answers = labels(pack), {}
+    for r in conn.execute("SELECT exercise_id, answer, correct, answered_at FROM submissions WHERE participant_id = %s "
+                          "AND phase IS NULL ORDER BY answered_at, received_at, id", (participant_id,)):
+        answers.setdefault(r["exercise_id"], []).append(r)
+    days = []
+    for day in pack.days:
+        exercises = []
+        for block in day.blocks:
+            if isinstance(block, Exercise):
+                given = answers.get(block.id, [])
+                wrong = list(dict.fromkeys(label(block.id, r["answer"]) for r in given if not r["correct"]))
+                exercises.append({"id": block.id, "prompt": block.prompt, "attempts": len(given),
+                                  "solved": any(r["correct"] for r in given), "wrong": wrong[:5]})
+        days.append({"id": day.id, "title": day.title, "exercises": exercises})
+    quiz = None
+    if pack.quiz:
+        mine = next((s for s in quiz_scores(conn, challenge["id"], len(pack.quiz)) if s["person"] == who["id"]), {})
+        quiz = {"questions": len(pack.quiz), **{phase: sum(mine[phase].values()) if mine.get(phase) else None
+                                                for phase in ("before", "after")}}
+    times = [r["answered_at"] for given in answers.values() for r in given]
+    return {**who, "last_active": max(times, default=None), "days": days, "quiz": quiz}
+
+
 def challenge_metrics(conn: Connection, challenge: dict, pack: Pack) -> dict:
     cid = challenge["id"]
     days = [day.id for day in pack.days]
@@ -54,13 +96,7 @@ def challenge_metrics(conn: Connection, challenge: dict, pack: Pack) -> dict:
         FROM person GROUP BY exercise_id
         """, (cid,))}
 
-    options = {e.id: {o.id: o.text for o in e.options} for e in pack.exercises() if e.type == "choice"}
-
-    def label(exercise_id: str, answer) -> str:
-        if isinstance(answer, dict):
-            return ", ".join(f"{name} = {value:g}" for name, value in answer.items())
-        return options.get(exercise_id, {}).get(answer) or f"{answer}"
-
+    label = labels(pack)
     wrong: dict[str, list] = {}
     for r in conn.execute(
         """
@@ -98,7 +134,7 @@ def challenge_metrics(conn: Connection, challenge: dict, pack: Pack) -> dict:
 
     people = conn.execute(
         """
-        SELECT p.nickname, p.joined_at,
+        SELECT p.id, p.nickname, p.joined_at,
                (SELECT count(*) FROM day_completions d WHERE d.participant_id = p.id) AS days_done,
                (SELECT max(answered_at) FROM submissions s WHERE s.participant_id = p.id) AS last_active
         FROM participants p WHERE p.challenge_id = %s ORDER BY days_done DESC, p.joined_at LIMIT 500
@@ -136,7 +172,7 @@ def quiz_scores(conn: Connection, challenge_id: int, size: int) -> list[dict]:
             before = None
         if before and after and max(r["answered_at"] for r in before) > min(r["answered_at"] for r in after):
             before = None
-        result.append({phase: {r["exercise_id"]: r["correct"] for r in rows} if rows else None
+        result.append({"person": person} | {phase: {r["exercise_id"]: r["correct"] for r in rows} if rows else None
                        for phase, rows in (("before", before), ("after", after))})
     return result
 

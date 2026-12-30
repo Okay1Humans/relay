@@ -24,7 +24,7 @@ SOLUTIONS = {"limit-continuous": {"k": 3}, "derivative-secant": {"h": 0.05}, "us
              "integral-riemann": {"n": 54}, "volume-target": {"b": 8}, "de-half-life": {"k": 0.138}}
 
 
-def run(url: str, port: int, name: str) -> dict:
+def run(url: str, port: int, name: str) -> tuple[dict, list[dict]]:
     rng = random.Random(40)
 
     def call(path, body=None, key=None):
@@ -90,4 +90,6 @@ def run(url: str, port: int, name: str) -> dict:
     with psycopg.connect(url) as conn:  # the server stamps arrival itself, so a made-up past has to be written directly
         conn.execute("UPDATE submissions SET received_at = answered_at + CASE WHEN id = ANY(%s::uuid[]) THEN interval '5 hours' "
                      "ELSE interval '2 seconds' END WHERE challenge_id = %s", (late, challenge["id"]))
-    return call(f"/organizer/challenges/{challenge['id']}", key=key)
+    base = f"/organizer/challenges/{challenge['id']}"
+    board = call(base, key=key)
+    return board, [call(f"{base}/people/{p['id']}", key=key) for p in board["participants"]]

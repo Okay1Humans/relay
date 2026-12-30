@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import { FlightChart } from "./FlightChart";
+import { More } from "./Class";
 import { deviceId } from "./store";
 import { Link, useTitle } from "./ui";
 
@@ -24,6 +25,8 @@ function FlightList() {
   const [where, setWhere] = useState("");
   const [list, setList] = useState<List | null>(null);
   const [error, setError] = useState("");
+  const [shown, setShown] = useState(12);
+  useEffect(() => setShown(12), [words, where]);
   useEffect(() => {
     let current = true; // an older, slower answer must not replace a newer one
     const timer = setTimeout(() => {
@@ -43,11 +46,13 @@ function FlightList() {
         <div className="row" role="group" aria-label="Show only">{FILTERS.map(([key, name]) => <button key={key} type="button" aria-pressed={where === key} onClick={() => setWhere(key)}>{name}</button>)}</div>
       </div>
       {error && <p className="verdict no" role="alert">{error}</p>}
-      {list && <><p className="help" role="status">{list.found} found{list.found > 100 && ", the first 100 shown"}{list.engine === "elasticsearch" && ", typing mistakes forgiven"}</p>
+      {list && <><p className="help" role="status">{list.found} found{list.engine === "elasticsearch" && ", typing mistakes forgiven"}</p>
         <div className="scroll"><table className="flights"><thead><tr><th>Flight</th><th className="n">Length</th><th className="n">Highest</th><th className="n">Battery at worst</th><th>Modes</th><th>Worth a look</th></tr></thead>
-          <tbody>{list.flights.map((f) => <tr key={f.flight}><th scope="row"><Link to={`/flights/${f.flight}`}>{f.flight.slice(0, 8)}</Link></th><td className="n">{clock(f.length)}</td>
+          <tbody>{list.flights.slice(0, shown).map((f) => <tr key={f.flight}><th scope="row"><Link to={`/flights/${f.flight}`}>{f.flight.slice(0, 8)}</Link></th><td className="n">{clock(f.length)}</td>
             <td className="n">{f.max_height === null ? "" : `${f.max_height.toFixed(1)} m`}</td><td className="n">{f.lowest_battery === null ? "" : `${Math.round(f.lowest_battery * 100)}%`}</td>
-            <td>{f.modes.join(", ")}</td><td>{what(f)}</td></tr>)}</tbody></table></div></>}
+            <td>{f.modes.join(", ")}</td><td>{what(f)}</td></tr>)}</tbody></table></div>
+        <More shown={shown} all={list.flights.length} onMore={() => setShown(shown + 12)} />
+        {list.found > list.flights.length && shown >= list.flights.length && <p className="help">Only the first {list.flights.length} are listed. Search to narrow it down.</p>}</>}
     </main>
   );
 }

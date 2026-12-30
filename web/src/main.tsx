@@ -3,19 +3,23 @@ import "./style.css";
 import { createRoot } from "react-dom/client";
 import { ChallengePage } from "./Challenge";
 import { FlightsPage } from "./Flights";
-import { Front } from "./Front";
-import { Demo, OrganizerPage } from "./Organizer";
+import { Demo } from "./Class";
+import { Alarms, Challenges, Classes, Front } from "./Front";
+import { OrganizerPage } from "./Organizer";
 import { NO_SERVER } from "./online";
 import { flushAll } from "./store";
 import { Link, usePath } from "./ui";
 
 function App() {
-  const [, section, id, day] = usePath().split("/");
+  const [, section, id, day, item] = usePath().split("/");
   return <>
-    <nav><Link to="/" className="logo">Relay</Link><span><Link to="/flights">Flights</Link>{!NO_SERVER && <Link to="/organize">Organize</Link>}</span></nav>
+    <nav><Link to="/" className="logo">Relay</Link><span><Link to="/challenges">Challenges</Link><Link to="/flights">Flights</Link><Link to={NO_SERVER ? "/classes" : "/organize"}>Classes</Link></span></nav>
     {section === "c" && id ? <ChallengePage key={id} code={id.toUpperCase()} dayId={day} />
-      : section === "organize" && !NO_SERVER ? <OrganizerPage challengeId={id || undefined} />
-      : section === "demo" && NO_SERVER ? <Demo />
+      : section === "organize" && !NO_SERVER ? <OrganizerPage challengeId={id || undefined} view={day} item={item} />
+      : section === "demo" && NO_SERVER ? <Demo view={id} item={day} />
+      : section === "classes" && NO_SERVER ? <Classes />
+      : section === "challenges" ? <Challenges />
+      : section === "alarms" ? <Alarms />
       : section === "flights" ? <FlightsPage flight={id || undefined} /> : <Front />}
   </>;
 }
