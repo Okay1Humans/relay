@@ -41,6 +41,11 @@ class Span(Strict):
     label: Short
 
 
+class Curve(Strict):
+    label: Short
+    points: Annotated[list[tuple[Finite, Finite]], Field(min_length=2, max_length=1000)]
+
+
 class TraceBlock(Block):
     """A recorded curve, such as a drone's height over time, with moments and periods marked on it."""
     type: Literal["trace"]
@@ -51,12 +56,14 @@ class TraceBlock(Block):
     marks: Annotated[list[Mark], Field(max_length=6)] = []
     spans: Annotated[list[Span], Field(max_length=4)] = []
     until: Finite | None = Field(default=None, description="Leave room up to here, so the curve visibly stops early.")
+    label: Short | None = Field(default=None, description="Names the curve when there is a second one.")
+    second: Curve | None = None
     source: Short
 
     @model_validator(mode="after")
     def check(self):
-        times = [x for x, _ in self.points]
-        if times != sorted(set(times)):
+        curves = [self.points, *([self.second.points] if self.second else [])]
+        if any([x for x, _ in c] != sorted({x for x, _ in c}) for c in curves):
             raise ValueError(f"trace '{self.title}': points must go forward in time")
         if any(span.start >= span.end for span in self.spans):
             raise ValueError(f"trace '{self.title}': a span must start before it ends")

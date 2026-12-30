@@ -126,9 +126,10 @@ function Recorded({ trace }: { trace: TraceBlock }) {
   return (
     <figure className="recorded">
       <h3>{trace.title}</h3>
-      <FlightChart curves={[{ points: trace.points, color: "var(--blue)" }]} from={first[0]} to={trace.until ?? last[0]} unknownFrom={trace.until && last[0]}
+      <FlightChart curves={[{ points: trace.points, color: "var(--blue)" }, ...(trace.second ? [{ points: trace.second.points, color: "var(--ink)" }] : [])]} from={first[0]} to={trace.until ?? last[0]} unknownFrom={trace.until && last[0]}
         marks={trace.marks} spans={trace.spans} xLabel={trace.x_label} yLabel={trace.y_label}
         describe={`${trace.title}. ${trace.y_label}: ${first[1]} → ${last[1]}. ${trace.marks.map((m) => `${m.at.toFixed(1)} s: ${m.label}`).join(". ")}`} />
+      {trace.second && <p className="key2"><span className="swatch blue">{trace.label}</span><span className="swatch">{trace.second.label}</span></p>}
       <figcaption>{trace.source}</figcaption>
     </figure>
   );

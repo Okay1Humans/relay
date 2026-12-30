@@ -42,7 +42,7 @@ export function Front() {
       </section>
 
       <ul className="list pages doors">
-        <li><Link to="/challenges"><strong>Challenges</strong><span>Real drone flights and AP Calculus, a few minutes a day.</span></Link></li>
+        <li><Link to="/challenges"><strong>Challenges</strong><span>Real drone flights, a touchscreen study with 20 students, and AP Calculus.</span></Link></li>
         <li><Link to="/alarms"><strong>Eleven alarms</strong><span>What we found in 371 flights, and why most of it was nothing.</span></Link></li>
         <li><Link to="/flights"><strong>Flights</strong><span>Every recording, with the drone's own messages.</span></Link></li>
         <li><Link to={NO_SERVER ? "/classes" : "/organize"}><strong>For classes</strong><span>Run a challenge for your group and see where they get stuck.</span></Link></li>

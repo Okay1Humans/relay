@@ -1,0 +1,251 @@
+{
+ "format": 1,
+ "id": "tap-or-swipe",
+ "version": 1,
+ "title": "Tap or swipe",
+ "summary": "Two short days with a real experiment: 20 high school students, one phone, and a surprise about which touch is shorter.",
+ "language": "en",
+ "level": "beginner",
+ "topics": [
+  "experiments",
+  "design",
+  "math"
+ ],
+ "authors": [
+  "Relay project"
+ ],
+ "license": "CC-BY-4.0",
+ "notes": "Data: averages from a student study with 20 participants aged 15–17, planned as 180 trials each, about 5% removed as outliers. One phone, a Samsung Galaxy S21. Written with AI assistance (Claude); the numbers are calculated from the study's table.",
+ "days": [
+  {
+   "id": "glass",
+   "title": "Which one is quicker?",
+   "minutes": 7,
+   "blocks": [
+    {
+     "type": "text",
+     "body": "20 high school students did two things on the same phone, again and again. They **tapped** a target, or they put a finger down at a start point and **swiped** to it.\n\nTargets were 0.5, 1 or 1.5 cm wide, and 2, 4 or 6 cm away. An app timed each touch, from finger down to finger up."
+    },
+    {
+     "type": "choice",
+     "id": "glass-guess",
+     "prompt": "Averaged over everything, which touch was shorter?",
+     "answer": "swipe",
+     "explain": "Swipes took 580 ms and taps 717 ms. The swipe was shorter in all 9 combinations of size and distance.",
+     "options": [
+      {
+       "id": "tap",
+       "text": "The tap",
+       "feedback": "Most people guess this. Look at what the clock measures: finger down to finger up."
+      },
+      {
+       "id": "swipe",
+       "text": "The swipe"
+      },
+      {
+       "id": "same",
+       "text": "No real difference",
+       "feedback": "The gap was more than a tenth of a second."
+      }
+     ]
+    },
+    {
+     "type": "number",
+     "id": "glass-percent",
+     "prompt": "Taps took 717 ms and swipes 580 ms. By what percentage was the swipe shorter?",
+     "answer": 19.1,
+     "tolerance": 0.3,
+     "unit": "%",
+     "after": "glass-guess",
+     "hint": "Compare the difference with the tap, not with the swipe.",
+     "explain": "(717 − 580) ÷ 717 ≈ 19.1%."
+    },
+    {
+     "type": "choice",
+     "id": "glass-clock",
+     "prompt": "So should every button become a swipe? The clock starts when the finger touches the glass. What does it miss?",
+     "answer": "travel",
+     "explain": "A tap travels through the air before the clock starts. A swipe travels on the glass, while it runs. So this study shows time on the glass, not which one gets you there first. A fair race needs one starting signal for both.",
+     "after": "glass-guess",
+     "options": [
+      {
+       "id": "lift",
+       "text": "The finger lifting off at the end",
+       "feedback": "That is when the clock stops, for both."
+      },
+      {
+       "id": "travel",
+       "text": "The finger moving to the target before a tap"
+      },
+      {
+       "id": "none",
+       "text": "Nothing important",
+       "feedback": "Where is the finger just before a tap? And just before a swipe ends?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hard",
+   "title": "What makes a target hard?",
+   "minutes": 8,
+   "blocks": [
+    {
+     "type": "text",
+     "body": "Small and far is hard. Big and near is easy. Paul Fitts put both into one number in 1954:\n\n> difficulty in bits = log₂(distance ÷ width + 1)"
+    },
+    {
+     "type": "number",
+     "id": "hard-bits",
+     "prompt": "The hardest target was 0.5 cm wide and 6 cm away. How many bits is that?",
+     "answer": 3.7,
+     "tolerance": 0.05,
+     "unit": "bits",
+     "hint": "6 ÷ 0.5 + 1 = 13. On a calculator: ln 13 ÷ ln 2.",
+     "explain": "log₂ 13 ≈ 3.70. The easiest target, 1.5 cm wide and 2 cm away, is only 1.22."
+    },
+    {
+     "type": "trace",
+     "title": "The smallest target, 0.5 cm wide",
+     "x_label": "distance to the target, cm",
+     "y_label": "time on the glass, ms",
+     "source": "Averages of 20 students aged 15–17",
+     "points": [
+      [
+       2.0,
+       578.0
+      ],
+      [
+       4.0,
+       640.0
+      ],
+      [
+       6.0,
+       650.0
+      ]
+     ],
+     "label": "swipe",
+     "second": {
+      "label": "tap",
+      "points": [
+       [
+        2.0,
+        708.0
+       ],
+       [
+        4.0,
+        850.0
+       ],
+       [
+        6.0,
+        910.0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "choice",
+     "id": "hard-slope",
+     "prompt": "Which one suffers more as the target gets farther away?",
+     "answer": "tap",
+     "explain": "Over all 9 targets, each extra bit cost a tap 161 ms and a swipe 69 ms.",
+     "options": [
+      {
+       "id": "tap",
+       "text": "The tap"
+      },
+      {
+       "id": "swipe",
+       "text": "The swipe",
+       "feedback": "Compare how much each line rises from 2 to 6 cm."
+      },
+      {
+       "id": "both",
+       "text": "Both the same",
+       "feedback": "One line rises by about 70 ms, the other by about 200."
+      }
+     ]
+    },
+    {
+     "type": "explore",
+     "id": "hard-design",
+     "prompt": "Design a button that is at least 4 cm away and still takes 600 ms or less to tap. This uses the line fitted to the students' taps: 335 + 161 × bits.",
+     "sliders": [
+      {
+       "name": "D",
+       "label": "distance",
+       "min": 2,
+       "max": 6,
+       "step": 0.5,
+       "start": 6,
+       "unit": "cm"
+      },
+      {
+       "name": "W",
+       "label": "width",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.1,
+       "start": 0.5,
+       "unit": "cm"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "ms",
+       "label": "predicted tap",
+       "formula": "335 + 161 * ln(D / W + 1) / ln(2)",
+       "unit": "ms",
+       "decimals": 0
+      },
+      {
+       "name": "far",
+       "label": "distance",
+       "formula": "D",
+       "unit": "cm",
+       "decimals": 1
+      }
+     ],
+     "goals": [
+      {
+       "output": "ms",
+       "min": 0,
+       "max": 600
+      },
+      {
+       "output": "far",
+       "min": 4,
+       "max": 6
+      }
+     ],
+     "hint": "Only the ratio of distance to width matters.",
+     "explain": "The button has to be about half as wide as it is far away. The study only tested widths up to 1.5 cm, so wider buttons are a prediction, not a measurement."
+    },
+    {
+     "type": "choice",
+     "id": "hard-errors",
+     "prompt": "Swipes missed 3.1% of the time and taps 2.8%. What does that mean in use?",
+     "answer": "few",
+     "explain": "The gap is small but it kept showing up: in 8 of the 9 conditions swipes missed more, and in 1 they were equal.",
+     "options": [
+      {
+       "id": "lot",
+       "text": "Swipes miss about 1 time in 3 more",
+       "feedback": "That mixes up 0.3 percentage points with 30%."
+      },
+      {
+       "id": "few",
+       "text": "About 1 more miss in 400 movements"
+      },
+      {
+       "id": "none",
+       "text": "Nothing, they are the same",
+       "feedback": "Swipes missed more often in 8 of the 9 conditions, and never less."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

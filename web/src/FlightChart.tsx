@@ -17,7 +17,7 @@ const nice = (span: number, parts: number) => {
 export function FlightChart({ curves, from, to, top, marks = [], spans = [], xLabel, yLabel, describe, unknownFrom, tall }: Props) {
   const id = useId();
   // Each mark has a line of its own above the curve, so labels never cover each other.
-  const [w, left, right, up, down] = [720, 44, 14, 28 + 27 * marks.length, 62];
+  const [w, left, right, up, down] = [720, 52, 14, marks.length ? 28 + 27 * marks.length : 46, 62];
   const h = (tall ? 270 : 200) + up + down - 40;
   const heights = curves.flatMap((c) => c.points.map((p) => p[1]));
   const low = Math.min(0, Math.floor(Math.min(0, ...heights) * 2) / 2);

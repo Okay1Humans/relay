@@ -9,7 +9,7 @@ export type Goal = { output: string; min: number; max: number };
 export type Explore = Base & { type: "explore"; sliders: Slider[]; outputs: Output[]; goals: Goal[] };
 export type Exercise = Choice | NumberExercise | Explore;
 export type TraceBlock = {
-  type: "trace"; title: string; x_label: string; y_label: string; points: [number, number][]; until?: number; source: string;
+  type: "trace"; title: string; x_label: string; y_label: string; points: [number, number][]; until?: number; source: string; label?: string; second?: { label: string; points: [number, number][] };
   marks: { at: number; label: string }[]; spans: { start: number; end: number; label: string }[];
 };
 export type Block = ({ type: "text"; body: string } | TraceBlock | Exercise) & { after?: string };

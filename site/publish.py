@@ -25,7 +25,8 @@ from simulated_class import run as simulated_class  # noqa: E402
 from throwaway import running_relay  # noqa: E402
 
 BASE, ADDRESS = "/relay/", "https://okay1humans.github.io/relay/"
-CHALLENGES = {"LOSTLINK": "lost-link", "LOSTLINKZH": "lost-link-zh", "APCALC": "ap-calculus-7-days", "APCALCZH": "ap-calculus-7-days-zh"}
+CHALLENGES = {"LOSTLINK": "lost-link", "LOSTLINKZH": "lost-link-zh", "TAPSWIPE": "tap-or-swipe", "TAPSWIPEZH": "tap-or-swipe-zh",
+              "APCALC": "ap-calculus-7-days", "APCALCZH": "ap-calculus-7-days-zh"}
 
 
 def write(path: Path, data) -> None:

@@ -20,6 +20,10 @@ The logs report losing the radio 11 times. That number is misleading:
 
 An automatic count would have been more than five times too high. That is why Relay places every loss by motors and height, and does not trust the "landed" flag.
 
+## A study with 20 people
+
+**Tap or swipe** uses the averages of a touchscreen study with 20 high school students, planned as 180 trials each. The table is in [`studies/tap_or_swipe.csv`](studies/tap_or_swipe.csv).
+
 ## Run it
 
 Needs Python 3.12 and Node 20 or newer. PostgreSQL is included.
@@ -46,7 +50,7 @@ Then open http://localhost:5300. For a computer without internet, see [the box](
 | [`flights/`](flights/) | From raw drone logs to events, the stream, the Spark check, the simulated drone |
 | [`server/`](server/) | The API and database |
 | [`web/`](web/) | The site, including the part that saves answers without a connection |
-| [`packs/`](packs/) | The challenges: Lost link and AP Calculus, each in English and Chinese |
+| [`packs/`](packs/) | The challenges: Lost link, Tap or swipe and AP Calculus, each in English and Chinese |
 | [`site/`](site/) | Makes the public site: plain files, saved from a real server |
 | [`box/`](box/) | Everything in one file, for places with no internet |
 | [`docs/engineering.md`](docs/engineering.md) | What was slow, what locked up, what was measured |

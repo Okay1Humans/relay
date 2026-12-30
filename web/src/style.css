@@ -77,6 +77,7 @@ fieldset { min-width: 0; } legend { font-weight: 650; padding: 0 .4rem; }
 .level { stroke: var(--line); } .ground { stroke: var(--ink); stroke-width: 2; } .mark { stroke: var(--bad); stroke-width: 2; } .span { fill: #dfe4fb; } .hatch { fill: #dadad5; }
 @container (max-width: 480px) { .chartbox text { font-size: 23px; } }
 figure { margin: 0; } figcaption { color: var(--gray); font-size: .88rem; margin-top: .4rem; }
+.key2 { display: flex; gap: 1.6rem; margin: .3rem 0 0; font-weight: 600; } .key2 .swatch { display: inline-flex; align-items: center; }
 .recorded { margin: 1.8rem 0; } .recorded h3 { margin: 0 0 .6rem; } .sealed { border-left: 0; color: var(--gray); background: repeating-linear-gradient(45deg, #dadad5 0 2px, transparent 2px 7px); padding: 1.4rem 1.2rem; font-weight: 600; } .sealed { color: var(--ink); }
 .front { max-width: none; padding: 0; }
 .case { display: grid; grid-template-columns: minmax(300px, 5fr) 8fr; border-bottom: 2px solid var(--ink); align-items: stretch; }

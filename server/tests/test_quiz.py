@@ -137,7 +137,7 @@ def test_bad_quizzes_are_explained(change, message):
         Pack.model_validate(pack)
 
 
-@pytest.mark.parametrize("name", ["ap-calculus-7-days", "lost-link"])
+@pytest.mark.parametrize("name", ["ap-calculus-7-days", "lost-link", "tap-or-swipe"])
 def test_translations_have_the_same_math(name):
     """Only words may differ, so an answer fixed in one language cannot stay wrong in the other."""
     keep = {"id", "type", "answer", "tolerance", "formula", "name", "min", "max", "step", "start", "decimals", "output", "minutes", "points", "at", "end", "until", "after"}

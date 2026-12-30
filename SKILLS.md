@@ -14,7 +14,7 @@
 | **Kinesis and Lambda** | A stream of flight events and the function that stores them | `flights/stream.py`, `ingest.py` | 45,883 events, 18 outages, 23 repeated batches, 0 missing | Local stand-in, never run on AWS |
 | **Spark** | An independent second calculation of every flight summary | `flights/batch.py` | 3,339 values compared, 0 differences | Local, 46 thousand events: a check, not big data |
 | **Elasticsearch** | Search that forgives typing mistakes, with PostgreSQL as fallback | `search` in `flights.py`, `flights/search_index.py` | 7 of 7 misspelled queries answered correctly, plain SQL 0 of 7 | 14 queries chosen by us, 371 flights |
-| **Python, JavaScript, SQL, databases** | Server and flight tools; site in TypeScript and React; schema in `server/relay/migrations/` | everywhere | 126 tests | |
+| **Python, JavaScript, SQL, databases** | Server and flight tools; site in TypeScript and React; schema in `server/relay/migrations/` | everywhere | 129 tests | |
 | **GitHub** | Code and public site; checks for every push are written | `site/publish.py`, `.github/workflows/ci.yml` | The live site | The checks have not run yet |
 | **Data quality and automation** | Schema for every event, bad records set aside with a reason, gaps detected, two calculations compared | `flights.py`, `extract.py`, `batch.py` | 40 damaged records added on purpose, all caught | |
 | **Data visualization and internal tools** | Flight browser with curves and logs; organizer dashboard | `web/src/Flights.tsx`, `FlightChart.tsx`, `Class.tsx` | | |
