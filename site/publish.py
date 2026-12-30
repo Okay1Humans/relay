@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "server"), str(ROOT / "server" / "bench")]
 from relay.flights import record  # noqa: E402
 from relay.packs import Pack  # noqa: E402
+from simulated_class import run as simulated_class  # noqa: E402
 from throwaway import running_relay  # noqa: E402
 
 BASE, ADDRESS = "/relay/", "https://okay1humans.github.io/relay/"
@@ -59,6 +60,7 @@ def main() -> None:
         write(out / "data" / "flights.json", {"overview": first["overview"], "flights": flights})
         for flight in flights:
             write(out / "data" / "flights" / f"{flight['flight']}.json", get(f"/flights/{flight['flight']}"))
+        write(out / "data" / "demo.json", simulated_class(url, port, "ap-calculus-7-days"))
 
     shutil.copy(ROOT / "docs" / "front-page.png", out / "share.png")
     page = (out / "index.html").read_text(encoding="utf-8").replace("</head>", (
@@ -68,7 +70,7 @@ def main() -> None:
         '    <meta name="twitter:card" content="summary_large_image" />\n  </head>'))
     (out / "index.html").write_text(page, encoding="utf-8")
     # Pages has no rewriting, so every address gets its own copy. 404.html catches the rest, such as single days.
-    for place in ["flights", *[f"flights/{f['flight']}" for f in flights], *[f"c/{code}" for code in CHALLENGES]]:
+    for place in ["flights", "demo", *[f"flights/{f['flight']}" for f in flights], *[f"c/{code}" for code in CHALLENGES]]:
         (out / place).mkdir(parents=True, exist_ok=True)
         (out / place / "index.html").write_text(page, encoding="utf-8")
     (out / "404.html").write_text(page, encoding="utf-8")

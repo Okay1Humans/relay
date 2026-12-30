@@ -30,6 +30,7 @@ input[type=file] { position: absolute; width: 1px !important; min-height: 0 !imp
 .syncbar { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; justify-content: space-between; padding: .5rem 1.25rem; font-size: .9rem; background: #e6e6e2; position: sticky; top: 0; z-index: 2; }
 .syncbar.waiting { background: var(--ink); color: #fff; } .syncbar.gone { background: var(--bad); color: #fff; }
 .notice { border: 2px solid var(--ink); padding: .8rem 1rem; } .notice.good { border-color: var(--good); color: var(--good); font-weight: 650; }
+.notice.demo { background: #fff; border-color: var(--bad); }
 .days { list-style: none; padding: 0; margin: 2rem 0; border-top: 2px solid var(--ink); }
 .days li { border-bottom: 1px solid var(--line); }
 .days li > * { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: .6rem; padding: .8rem 0; color: inherit; text-decoration: none; }

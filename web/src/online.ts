@@ -32,6 +32,7 @@ export async function answer(path: string, body: unknown): Promise<unknown> {
   const [, section, id, action] = url.pathname.split("/");
   if (section === "sync") return { results: (body as { submissions: { id: string }[] }).submissions.map((s) => ({ id: s.id, status: "accepted" })), solved: [] };
   if (section === "me" || action === "join") return {};
+  if (section === "organizer") return file("demo");
   if (section === "config") return file("config");
   if (section === "challenges" && /^[A-Z0-9]+$/.test(id ?? "")) return file(`challenges/${id}`);
   if (section === "flights" && id && /^[a-z0-9-]+$/.test(id)) return file(`flights/${id}`);

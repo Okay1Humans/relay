@@ -190,7 +190,7 @@ type Board = {
   participants: { nickname: string; joined_at: string; days_done: number; last_active: string | null }[];
 };
 
-const plain = (text: string) => text.replace(/[*`#>]/g, "").replace(/\s+/g, " ").trim();
+const plain = (text: string) => text.replace(/^> /gm, "").replace(/[*`#]/g, "").replace(/\s+/g, " ").trim();
 
 function Bar({ value, of, label }: { value: number; of: number; label: string }) {
   return <div className="bar" title={`${label}: ${value} of ${of}`}><i style={{ width: `${of ? (value / of) * 100 : 0}%` }} /></div>;
@@ -213,7 +213,13 @@ function Learning({ data: l }: { data: NonNullable<Board["learning"]> }) {
   </>;
 }
 
-function Dashboard({ id, secret }: { id: string; secret: string }) {
+/** The public site has no organizers. It shows this page for a class that does not exist. */
+export function Demo() {
+  useTitle("Simulated class · Relay");
+  return <Dashboard id="demo" secret="" demo />;
+}
+
+function Dashboard({ id, secret, demo }: { id: string; secret: string; demo?: boolean }) {
   const [board, setBoard] = useState<Board | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const refresh = useCallback(() => api<Board>(`/organizer/challenges/${encodeURIComponent(id)}`, { key: secret })
@@ -223,7 +229,8 @@ function Dashboard({ id, secret }: { id: string; secret: string }) {
     const timer = setInterval(() => { if (!document.hidden) void refresh(); }, 15000);
     return () => clearInterval(timer);
   }, [refresh]);
-  if (!board) return <main><Link to="/organize" className="back">← All challenges</Link><p role="status">{error ? "" : "Loading…"}</p><Problem error={error} /></main>;
+  const back = <Link to={demo ? "/" : "/organize"} className="back">← {demo ? "Front page" : "All challenges"}</Link>;
+  if (!board) return <main>{back}<p role="status">{error ? "" : "Loading…"}</p><Problem error={error} /></main>;
 
   const { challenge: c, totals, sync } = board;
   const link = `${location.origin}/c/${c.code}`;
@@ -242,13 +249,14 @@ function Dashboard({ id, secret }: { id: string; secret: string }) {
   ];
   return (
     <main>
-      <Link to="/organize" className="back">← All challenges</Link>
+      {back}
+      {demo && <p className="notice demo"><strong>These 40 students are made up.</strong> A program answered for them, and we chose how much they improve. This page shows what an organizer sees. It is not evidence that Relay teaches.</p>}
       <div className="pagehead">
-        <div><h1>{c.title}</h1><p className="help">{board.pack_title}, v{c.pack_version}{c.is_test && ". Rehearsal: not counted as real usage"}{c.closed_at && ". Ended"}</p></div>
-        <div className="row"><button onClick={csv}>Export answers (CSV)</button><button onClick={() => setClosed(!c.closed_at)}>{c.closed_at ? "Reopen" : "End challenge"}</button></div>
+        <div><h1>{c.title}</h1><p className="help">{board.pack_title}, v{c.pack_version}{c.is_test && !demo && ". Rehearsal: not counted as real usage"}{c.closed_at && ". Ended"}</p></div>
+        {!demo && <div className="row"><button onClick={csv}>Export answers (CSV)</button><button onClick={() => setClosed(!c.closed_at)}>{c.closed_at ? "Reopen" : "End challenge"}</button></div>}
       </div>
       <Problem error={error} />
-      <div className="share"><strong>{c.code}</strong><span>{link}</span><Copy text={link} label="Copy link" /></div>
+      {!demo && <div className="share"><strong>{c.code}</strong><span>{link}</span><Copy text={link} label="Copy link" /></div>}
       <dl className="stats">{stats.map(([name, value, help]) => <div key={name}><dt>{name}</dt><dd>{value}</dd><p>{help}</p></div>)}</dl>
 
       {board.learning && <Learning data={board.learning} />}

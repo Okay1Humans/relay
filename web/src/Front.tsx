@@ -75,6 +75,7 @@ export function Front() {
           {NO_SERVER ? <>
             <h2>For a class or club</h2>
             <p>Run your own copy to give your group a code and see where they get stuck. It also works in a room without internet.</p>
+            <p><Link to="/demo">See the organizer's page with a simulated class</Link></p>
             <p><a href={CODE} target="_blank" rel="noopener noreferrer">Get it on GitHub</a></p>
             <p>On this page, answers stay in your browser. Nobody else sees them.</p>
           </> : <>

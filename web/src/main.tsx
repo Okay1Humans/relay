@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { ChallengePage } from "./Challenge";
 import { FlightsPage } from "./Flights";
 import { Front } from "./Front";
-import { OrganizerPage } from "./Organizer";
+import { Demo, OrganizerPage } from "./Organizer";
 import { NO_SERVER } from "./online";
 import { flushAll } from "./store";
 import { Link, usePath } from "./ui";
@@ -15,6 +15,7 @@ function App() {
     <nav><Link to="/" className="logo">Relay</Link><span><Link to="/flights">Flights</Link>{!NO_SERVER && <Link to="/organize">Organize</Link>}</span></nav>
     {section === "c" && id ? <ChallengePage key={id} code={id.toUpperCase()} dayId={day} />
       : section === "organize" && !NO_SERVER ? <OrganizerPage challengeId={id || undefined} />
+      : section === "demo" && NO_SERVER ? <Demo />
       : section === "flights" ? <FlightsPage flight={id || undefined} /> : <Front />}
   </>;
 }

@@ -4,7 +4,7 @@ On 19 October 2020 a drone lost its radio twice, ten minutes apart. Its settings
 
 Relay turns recordings like these into short challenges. You see a real flight up to the moment it went wrong, decide what happens next, and then see what did. It works on a phone with a bad connection, because the places where people fly drones often have one.
 
-**[Try it](https://okay1humans.github.io/relay/)**
+**[Try it](https://okay1humans.github.io/relay/)**, or see [the organizer's page](https://okay1humans.github.io/relay/demo) with a simulated class of 40 made-up students
 
 ![Two flights up to the moment the radio was lost](docs/front-page.png)
 
