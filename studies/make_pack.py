@@ -76,11 +76,11 @@ days = [
                "few", T("The gap is small but it kept showing up: in 8 of the 9 conditions swipes missed more, and in 1 they were equal.", "差距很小，但一直存在：9 种条件里有 8 种滑动错得更多，1 种一样。")),
     ]},
 ]
-pack = {"format": 1, "id": T("tap-or-swipe", "tap-or-swipe-zh"), "version": 1, "title": T("Tap or swipe", "点击还是滑动"),
+pack = {"format": 1, "id": T("tap-or-swipe", "tap-or-swipe-zh"), "version": 2, "title": T("Tap or swipe", "点击还是滑动"),
         "summary": T("Two short days with a real experiment: 20 high school students, one phone, and a surprise about which touch is shorter.", "用 2 天看一个真实的实验：20 名高中生、一部手机，以及一个让人意外的结果。"),
         "language": T("en", "zh"), "level": "beginner", "topics": ["experiments", "design", "math"], "authors": ["Relay project"], "license": "CC-BY-4.0",
-        "notes": T("Data: averages from a student study with 20 participants aged 15–17, planned as 180 trials each, about 5% removed as outliers. One phone, a Samsung Galaxy S21. Written with AI assistance (Claude); the numbers are calculated from the study's table.",
-                   "数据：一项学生研究的平均值，20 名 15–17 岁的参与者，每人计划 180 次，约 5% 作为异常值去除。使用一部 Samsung Galaxy S21。由 AI（Claude）协助撰写和翻译，数字由研究的表格计算得出。"), "days": days}
+        "notes": T("Data: averages from a student study with 20 participants aged 15–17, planned as 180 trials each, about 5% removed as outliers. One phone, a Samsung Galaxy S21. The numbers are calculated from the study's table.",
+                   "数据：一项学生研究的平均值，20 名 15–17 岁的参与者，每人计划 180 次，约 5% 作为异常值去除。使用一部 Samsung Galaxy S21。数字由研究的表格计算得出。"), "days": days}
 
 
 def pick(v, i):
@@ -94,7 +94,7 @@ def pick(v, i):
 for i in (0, 1):
     out = pick(pack, i)
     if i:
-        out["adapted_from"] = "tap-or-swipe v1, Relay project, CC-BY-4.0"
+        out["adapted_from"] = "tap-or-swipe v2, Relay project, CC-BY-4.0"
     folder = HERE.parent / "packs" / out["id"]
     folder.mkdir(exist_ok=True)
     (folder / "pack.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

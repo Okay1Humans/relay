@@ -38,8 +38,8 @@ def seed(url: str, challenges: int, people: int, answers: int) -> dict:
         organizer = conn.execute("INSERT INTO organizers (name, key_hash) VALUES ('Load test', %s) RETURNING id",
                                  (sha("organizer"),)).fetchone()[0]
         ids = [conn.execute("INSERT INTO challenges (code, organizer_id, pack_id, pack_version, title, is_test) "
-                            "VALUES (%s, %s, %s, 1, 'Load test', true) RETURNING id",
-                            (f"LOAD{n:02}", organizer, PACK)).fetchone()[0] for n in range(challenges)]
+                            "VALUES (%s, %s, %s, %s, 'Load test', true) RETURNING id",
+                            (f"LOAD{n:02}", organizer, PACK, pack["version"])).fetchone()[0] for n in range(challenges)]
         rows = []
         with conn.cursor().copy("COPY participants (id, challenge_id, nickname, token_hash) FROM STDIN") as copy:
             for challenge in ids:

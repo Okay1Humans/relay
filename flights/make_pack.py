@@ -134,12 +134,12 @@ days = [
          "explain": T("Anything from 0.5 to 0.8 m/s works. The real drone sank at 0.42 m/s, but from 2 m, where time matters less.", "0.5 到 0.8 米/秒都可以。真实的那架是 0.42 米/秒，但它只在 2 米高，时间没那么紧张。")},
     ]},
 ]
-pack = {"format": 1, "id": T("lost-link", "lost-link-zh"), "version": 1, "title": T("Lost link", "失联"),
+pack = {"format": 1, "id": T("lost-link", "lost-link-zh"), "version": 2, "title": T("Lost link", "失联"),
         "summary": T("Three short days with the flight logs of real drones that lost their radio or their position. See the recording up to the moment it went wrong, decide what happens next, then see what did.",
                      "用 3 天看几架真实无人机的飞行日志：它们丢失了遥控信号，或者失去了位置。先看到出问题的那一刻，猜接下来会怎样，再看真实结果。"),
         "language": T("en", "zh"), "level": "beginner", "topics": ["drones", "physics", "data"], "authors": ["Relay project"], "license": "CC-BY-4.0",
-        "notes": T("Flight data: UAV-SEAD by Aykut Kabaoglu, CC BY 4.0, https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset, a random sample of 371 of its 3,882 different log files. Heights are measured from where each flight started. Written with AI assistance (Claude); the numbers are calculated from the logs. Nobody who flies PX4 drones has checked the explanations yet.",
-                   "飞行数据：UAV-SEAD，作者 Aykut Kabaoglu，CC BY 4.0，https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset，从 3,882 个不同日志中随机抽取 371 个。高度以每次飞行的起点为零。由 AI（Claude）协助撰写和翻译，数字由日志计算得出，解释部分尚未经 PX4 飞手审阅。"),
+        "notes": T("Flight data: UAV-SEAD by Aykut Kabaoglu, CC BY 4.0, https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset, a random sample of 371 of its 3,882 different log files. Heights are measured from where each flight started. The numbers are calculated from the logs. Nobody who flies PX4 drones has checked the explanations yet.",
+                   "飞行数据：UAV-SEAD，作者 Aykut Kabaoglu，CC BY 4.0，https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset，从 3,882 个不同日志中随机抽取 371 个。高度以每次飞行的起点为零。数字由日志计算得出，解释部分尚未经 PX4 飞手审阅。"),
         "days": days}
 
 
@@ -154,7 +154,7 @@ def pick(value, i):
 for i in (0, 1):
     out = pick(pack, i)
     if i:
-        out["adapted_from"] = "lost-link v1, Relay project, CC-BY-4.0"
+        out["adapted_from"] = "lost-link v2, Relay project, CC-BY-4.0"
     (PACKS / out["id"]).mkdir(exist_ok=True)
     (PACKS / out["id"] / "pack.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

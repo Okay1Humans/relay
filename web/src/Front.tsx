@@ -54,7 +54,7 @@ export function Front() {
 
 function Credits() {
   return (
-      <footer>Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. Relay's code and lessons were written with AI assistance. No drone pilot or teacher has reviewed the lessons yet. <a href={CODE} target="_blank" rel="noopener noreferrer">Code and methods</a>{NO_SERVER && <>. <Link to="/rollout">Rollouts</Link></>}</footer>
+      <footer><strong>Relay, by Anna Lin.</strong> Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. The lessons have not been reviewed by a teacher or drone pilot yet. <a href={CODE} target="_blank" rel="noopener noreferrer">Code and methods</a>{NO_SERVER && <>. <Link to="/rollout">Rollouts</Link></>}</footer>
   );
 }
 

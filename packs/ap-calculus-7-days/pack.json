@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "ap-calculus-7-days",
-  "version": 1,
+  "version": 2,
   "title": "AP Calculus in 7 days",
   "summary": "Seven short days on the core ideas shared by AP Calculus AB and BC, from limits to differential equations. A quiz before and after shows what changed.",
   "language": "en",
@@ -15,7 +15,7 @@
     "Relay project"
   ],
   "license": "CC-BY-4.0",
-  "notes": "Original questions, drafted with AI assistance (Claude). The numerical answers were checked by a separate calculation, but no teacher has reviewed the pack yet. This is a review of selected ideas, not the full course. AP is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this pack. Found a mistake? Tell your organizer.",
+  "notes": "Original questions. The numerical answers were checked by a separate calculation, but no teacher has reviewed the pack yet. This is a review of selected ideas, not the full course. AP is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this pack. Found a mistake? Tell your organizer.",
   "quiz": [
     {
       "topic": "Limits",

@@ -33,7 +33,8 @@ def run(url: str, port: int, name: str) -> tuple[dict, list[dict]]:
         return json.load(urllib.request.urlopen(request))
 
     key = call("/organizers", {"name": "Simulated class"})["key"]
-    challenge = call("/challenges", {"pack_id": name, "pack_version": 1, "title": "Simulated class", "is_test": True}, key)
+    version = next(p["version"] for p in call("/organizer", key=key)["packs"] if p["pack_id"] == name)
+    challenge = call("/challenges", {"pack_id": name, "pack_version": version, "title": "Simulated class", "is_test": True}, key)
     pack = Pack.model_validate(call(f"/challenges/{challenge['code']}")["pack"])
 
     def right(e):

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "ap-calculus-7-days-zh",
-  "version": 1,
+  "version": 2,
   "title": "7 天 AP 微积分",
   "summary": "用 7 个短课复习 AP 微积分 AB 与 BC 共同的核心内容，从极限到微分方程。前后各一次小测，看看自己的变化。",
   "language": "zh",
@@ -15,7 +15,7 @@
     "Relay project"
   ],
   "license": "CC-BY-4.0",
-  "notes": "题目为原创，由 AI（Claude）协助起草并翻译。数值答案经过另一套计算核对，但尚未由老师审阅。本挑战只复习部分重点，不是完整课程。AP 是 College Board 的注册商标，College Board 与本内容无关，也未为其背书。发现错误请告诉组织者。",
+  "notes": "题目为原创。数值答案经过另一套计算核对，但尚未由老师审阅。本挑战只复习部分重点，不是完整课程。AP 是 College Board 的注册商标，College Board 与本内容无关，也未为其背书。发现错误请告诉组织者。",
   "quiz": [
     {
       "topic": "极限",
@@ -867,5 +867,5 @@
       ]
     }
   ],
-  "adapted_from": "ap-calculus-7-days v1, Relay project, CC-BY-4.0"
+  "adapted_from": "ap-calculus-7-days v2, Relay project, CC-BY-4.0"
 }

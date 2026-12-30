@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "tap-or-swipe",
- "version": 1,
+ "version": 2,
  "title": "Tap or swipe",
  "summary": "Two short days with a real experiment: 20 high school students, one phone, and a surprise about which touch is shorter.",
  "language": "en",
@@ -15,7 +15,7 @@
   "Relay project"
  ],
  "license": "CC-BY-4.0",
- "notes": "Data: averages from a student study with 20 participants aged 15–17, planned as 180 trials each, about 5% removed as outliers. One phone, a Samsung Galaxy S21. Written with AI assistance (Claude); the numbers are calculated from the study's table.",
+ "notes": "Data: averages from a student study with 20 participants aged 15–17, planned as 180 trials each, about 5% removed as outliers. One phone, a Samsung Galaxy S21. The numbers are calculated from the study's table.",
  "days": [
   {
    "id": "glass",

@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "tap-or-swipe-zh",
- "version": 1,
+ "version": 2,
  "title": "点击还是滑动",
  "summary": "用 2 天看一个真实的实验：20 名高中生、一部手机，以及一个让人意外的结果。",
  "language": "zh",
@@ -15,7 +15,7 @@
   "Relay project"
  ],
  "license": "CC-BY-4.0",
- "notes": "数据：一项学生研究的平均值，20 名 15–17 岁的参与者，每人计划 180 次，约 5% 作为异常值去除。使用一部 Samsung Galaxy S21。由 AI（Claude）协助撰写和翻译，数字由研究的表格计算得出。",
+ "notes": "数据：一项学生研究的平均值，20 名 15–17 岁的参与者，每人计划 180 次，约 5% 作为异常值去除。使用一部 Samsung Galaxy S21。数字由研究的表格计算得出。",
  "days": [
   {
    "id": "glass",
@@ -248,5 +248,5 @@
    ]
   }
  ],
- "adapted_from": "tap-or-swipe v1, Relay project, CC-BY-4.0"
+ "adapted_from": "tap-or-swipe v2, Relay project, CC-BY-4.0"
 }

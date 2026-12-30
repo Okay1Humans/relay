@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "lost-link",
- "version": 1,
+ "version": 2,
  "title": "Lost link",
  "summary": "Three short days with the flight logs of real drones that lost their radio or their position. See the recording up to the moment it went wrong, decide what happens next, then see what did.",
  "language": "en",
@@ -15,7 +15,7 @@
   "Relay project"
  ],
  "license": "CC-BY-4.0",
- "notes": "Flight data: UAV-SEAD by Aykut Kabaoglu, CC BY 4.0, https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset, a random sample of 371 of its 3,882 different log files. Heights are measured from where each flight started. Written with AI assistance (Claude); the numbers are calculated from the logs. Nobody who flies PX4 drones has checked the explanations yet.",
+ "notes": "Flight data: UAV-SEAD by Aykut Kabaoglu, CC BY 4.0, https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset, a random sample of 371 of its 3,882 different log files. Heights are measured from where each flight started. The numbers are calculated from the logs. Nobody who flies PX4 drones has checked the explanations yet.",
  "days": [
   {
    "id": "twice",

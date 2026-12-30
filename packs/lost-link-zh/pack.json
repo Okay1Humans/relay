@@ -1,7 +1,7 @@
 {
  "format": 1,
  "id": "lost-link-zh",
- "version": 1,
+ "version": 2,
  "title": "失联",
  "summary": "用 3 天看几架真实无人机的飞行日志：它们丢失了遥控信号，或者失去了位置。先看到出问题的那一刻，猜接下来会怎样，再看真实结果。",
  "language": "zh",
@@ -15,7 +15,7 @@
   "Relay project"
  ],
  "license": "CC-BY-4.0",
- "notes": "飞行数据：UAV-SEAD，作者 Aykut Kabaoglu，CC BY 4.0，https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset，从 3,882 个不同日志中随机抽取 371 个。高度以每次飞行的起点为零。由 AI（Claude）协助撰写和翻译，数字由日志计算得出，解释部分尚未经 PX4 飞手审阅。",
+ "notes": "飞行数据：UAV-SEAD，作者 Aykut Kabaoglu，CC BY 4.0，https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset，从 3,882 个不同日志中随机抽取 371 个。高度以每次飞行的起点为零。数字由日志计算得出，解释部分尚未经 PX4 飞手审阅。",
  "days": [
   {
    "id": "twice",
@@ -1242,5 +1242,5 @@
    ]
   }
  ],
- "adapted_from": "lost-link v1, Relay project, CC-BY-4.0"
+ "adapted_from": "lost-link v2, Relay project, CC-BY-4.0"
 }
