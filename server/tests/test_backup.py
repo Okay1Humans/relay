@@ -65,6 +65,14 @@ def test_a_damaged_file_changes_nothing(own, tmp_path):
 def test_old_backups_are_dropped_but_never_after_a_failure(own, tmp_path):
     made = [backup.create(own, tmp_path, keep=2) for _ in range(3)]
     assert sorted(tmp_path.iterdir()) == made[1:]
-    with pytest.raises(subprocess.CalledProcessError):
+    with pytest.raises(psycopg.OperationalError):
         backup.create(make_conninfo(own, dbname="missing"), tmp_path, keep=1)
     assert sorted(tmp_path.iterdir()) == made[1:]
+
+
+def test_tools_of_another_version_are_refused(own, tmp_path, monkeypatch):
+    """Found on GitHub's computers: pg_dump 17 saved a version 16 database in a form that version 16 could not restore."""
+    monkeypatch.setattr(backup, "server_version", lambda url: 9)
+    with pytest.raises(SystemExit, match="PostgreSQL 9 client tools"):
+        backup.create(own, tmp_path)
+    assert not list(tmp_path.iterdir())

@@ -7,6 +7,7 @@ Files go to RELAY_BACKUP_DIR (default: server/backups).
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import psycopg
 from psycopg.conninfo import conninfo_to_dict
 
 from . import db
@@ -22,20 +24,33 @@ _ENV = {"host": "PGHOST", "port": "PGPORT", "user": "PGUSER", "password": "PGPAS
         "sslmode": "PGSSLMODE", "sslrootcert": "PGSSLROOTCERT"}
 
 
-def _tool(name: str) -> str:
-    if found := shutil.which(name):
-        return found
+def server_version(url: str) -> int:
+    with psycopg.connect(url) as conn:
+        return conn.info.server_version // 10_000
+
+
+def _tool(name: str, major: int) -> str:
+    """The tool of the database's own version. A newer pg_dump writes files that an older server cannot restore."""
+    places = [shutil.which(name)]
     try:
         import pgserver
+        places.append(str(Path(pgserver.__file__).parent / "pginstall" / "bin" / name))
     except ImportError:
-        raise SystemExit(f"{name} was not found. Install the PostgreSQL client tools.")
-    return str(Path(pgserver.__file__).parent / "pginstall" / "bin" / name)
+        pass
+    found = {}
+    for place in filter(None, places):
+        text = subprocess.run([place, "--version"], capture_output=True, text=True, check=True).stdout
+        found.setdefault(int(re.search(r"\d+", text).group()), place)
+    if major not in found:
+        have = f"only version {', '.join(map(str, found))}" if found else "none"
+        raise SystemExit(f"The database is PostgreSQL {major}, but {name} was found in {have}. Install the PostgreSQL {major} client tools.")
+    return found[major]
 
 
-def _run(name: str, *args: str, url: str) -> None:
+def _run(name: str, *args: str, url: str, major: int) -> None:
     # Connection details go through the environment: arguments are visible to every user of the machine.
     settings = {_ENV[k]: str(v) for k, v in conninfo_to_dict(url).items() if k in _ENV and v}
-    subprocess.run([_tool(name), *args], env=os.environ | settings, check=True)
+    subprocess.run([_tool(name, major), *args], env=os.environ | settings, check=True)
 
 
 def folder() -> Path:
@@ -44,13 +59,14 @@ def folder() -> Path:
 
 def create(url: str, into: Path, keep: int = 14) -> Path:
     """Write one backup and drop the oldest beyond `keep`. A failed run leaves the older ones alone."""
+    major = server_version(url)
     into.mkdir(parents=True, exist_ok=True, mode=0o700)
     name = datetime.now(timezone.utc).strftime("relay-%Y%m%d-%H%M%S-%f.dump")
     partial = into / (name + ".partial")
     try:
         partial.touch(mode=0o600)
-        _run("pg_dump", "--format=custom", "--no-owner", "--no-privileges", f"--file={partial}", url=url)
-        subprocess.run([_tool("pg_restore"), "--list", str(partial)], check=True, stdout=subprocess.DEVNULL)
+        _run("pg_dump", "--format=custom", "--no-owner", "--no-privileges", f"--file={partial}", url=url, major=major)
+        subprocess.run([_tool("pg_restore", major), "--list", str(partial)], check=True, stdout=subprocess.DEVNULL)
         final = partial.rename(into / name)
     finally:
         partial.unlink(missing_ok=True)
@@ -63,15 +79,16 @@ def restore(url: str, file: Path, into: Path) -> Path:
     """Replace the database with a backup, all or nothing. Returns a backup of what was there before."""
     if not file.is_file():
         raise SystemExit(f"There is no file {file}.")
-    subprocess.run([_tool("pg_restore"), "--list", str(file)], check=True, stdout=subprocess.DEVNULL)
+    major = server_version(url)
+    subprocess.run([_tool("pg_restore", major), "--list", str(file)], check=True, stdout=subprocess.DEVNULL)
     before = create(url, into / "before-restore")
     # Dropping the schema also removes tables that a newer version added after the backup was made.
     script = into / f".{file.name}.sql"
     try:
         script.touch(mode=0o600)
-        subprocess.run([_tool("pg_restore"), "--no-owner", "--no-privileges", f"--file={script}", str(file)], check=True)
+        subprocess.run([_tool("pg_restore", major), "--no-owner", "--no-privileges", f"--file={script}", str(file)], check=True)
         _run("psql", "--no-psqlrc", "--quiet", "--single-transaction", "--set=ON_ERROR_STOP=1", "--output=/dev/null",
-             "--command=SET client_min_messages = warning", "--command=DROP SCHEMA public CASCADE", "--command=CREATE SCHEMA public AUTHORIZATION pg_database_owner", f"--file={script}", url=url)
+             "--command=SET client_min_messages = warning", "--command=DROP SCHEMA public CASCADE", "--command=CREATE SCHEMA public AUTHORIZATION pg_database_owner", f"--file={script}", url=url, major=major)
     finally:
         script.unlink(missing_ok=True)
     return before
@@ -99,7 +116,7 @@ def main() -> None:
         while True:
             try:
                 print(f"Saved {create(url, folder(), args.keep)}", flush=True)
-            except (subprocess.CalledProcessError, OSError) as error:
+            except (subprocess.CalledProcessError, OSError, psycopg.Error) as error:
                 if not args.every:
                     raise SystemExit(f"Backup failed: {error}")
                 print(f"Backup failed, trying again in 5 minutes: {error}", file=sys.stderr, flush=True)

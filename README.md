@@ -1,5 +1,7 @@
 # Relay
 
+[![Tests](https://github.com/Okay1Humans/relay/actions/workflows/ci.yml/badge.svg)](https://github.com/Okay1Humans/relay/actions/workflows/ci.yml)
+
 On 19 October 2020 a drone lost its radio twice, ten minutes apart. Its settings said: no radio, land. The first time, it switched to landing a second later. The second time, it kept climbing for 24 seconds without its pilot.
 
 Relay turns recordings like these into short challenges. You see a real flight up to the moment it went wrong, decide what happens next, and then see what did. It works on a phone with a bad connection, because the places where people fly drones often have one.
