@@ -1,0 +1,26 @@
+[
+ {
+  "at": "2026-12-30T02:52:03+00:00",
+  "flag": "surprise-flight",
+  "percent": 100,
+  "devices": 40,
+  "with_feature": 40,
+  "on_the_wrong_side": 0
+ },
+ {
+  "at": "2026-12-30T02:53:28+00:00",
+  "flag": "surprise-flight",
+  "percent": 50,
+  "devices": 40,
+  "with_feature": 19,
+  "on_the_wrong_side": 0
+ },
+ {
+  "at": "2026-12-30T02:54:24+00:00",
+  "flag": "surprise-flight",
+  "percent": 0,
+  "devices": 40,
+  "with_feature": 0,
+  "on_the_wrong_side": 0
+ }
+]

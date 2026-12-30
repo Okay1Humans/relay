@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import vectors from "../../packs/expr-vectors.json";
 import { evaluate } from "./expr";
-import { search } from "./online";
+import { place, search } from "./online";
 import { grade, parseNumber, quizFor, type Pack } from "./pack";
 
 class MemoryStorage {
@@ -213,4 +213,8 @@ test("the public site searches flights the way the server does", () => {
   const all = [f("a", "Offboard. Manual control lost", 1), f("b", "Stabilized"), f("c", "Offboard")];
   const ids = (words: string, where = "") => search(all, words, where).flights.map((x) => x.flight);
   expect([ids(""), ids("OFFBOARD"), ids("lost offboard"), ids("offboard", "air"), ids("%")]).toEqual([["a", "b", "c"], ["a", "c"], ["a"], ["a"], []]);
+});
+
+test("devices get the same rollout place as on the server", async () => {
+  expect(await Promise.all(["a", "device-1", "林"].map((d) => place("surprise-flight", d)))).toEqual([70.63, 26.81, 60.24]);
 });

@@ -3,7 +3,7 @@ import { api } from "./api";
 import { FlightChart } from "./FlightChart";
 import { More } from "./Class";
 import { deviceId } from "./store";
-import { Link, useTitle } from "./ui";
+import { Link, navigate, useTitle } from "./ui";
 
 type Row = { flight: string; firmware: string; length: number; max_height: number | null; lowest_battery: number | null; modes: string[]; losses_air: number; losses_ground: number; losses_off: number; failsafes: string[] };
 type List = { overview: { flights: number; hours: number; events: number; air: number; ground: number; off: number; failsafe: number; incomplete: number; rejected: number }; engine: string; found: number; flights: Row[] };
@@ -27,6 +27,12 @@ function FlightList() {
   const [error, setError] = useState("");
   const [shown, setShown] = useState(12);
   useEffect(() => setShown(12), [words, where]);
+  const [surprise, setSurprise] = useState(false);
+  useEffect(() => { api<{ flags?: Record<string, boolean> }>("/config", { device: deviceId() }).then((c) => setSurprise(c.flags?.["surprise-flight"] ?? false), () => {}); }, []);
+  const open = async () => {
+    const { flights } = await api<List>("/flights?where=failsafe");
+    if (flights.length) navigate(`/flights/${flights[Math.floor(Math.random() * flights.length)]!.flight}`);
+  };
   useEffect(() => {
     let current = true; // an older, slower answer must not replace a newer one
     const timer = setTimeout(() => {
@@ -40,7 +46,8 @@ function FlightList() {
   return (
     <main>
       <h1>{o ? `${o.flights} flights` : "Flights"}</h1>
-      {o && <p className="lead">{o.hours.toFixed(1)} hours, {o.events.toLocaleString("en-US")} events. {o.incomplete ? `${o.incomplete} flights have gaps.` : "No flight has a gap in its record."} {o.rejected > 0 && `${o.rejected} damaged records were set aside.`}</p>}
+      {o && <p className="lead">{o.hours.toFixed(1)} hours, {o.events.toLocaleString("en-US")} events. {o.incomplete ? `Events are missing from ${o.incomplete} flights.` : "No event is missing."} {o.rejected > 0 && `${o.rejected} damaged records were set aside.`}</p>}
+      {surprise && <p><button type="button" onClick={() => void open()}>Show me a flight that went wrong</button></p>}
       <div className="finder">
         <label>Search modes and messages<input type="search" value={words} maxLength={100} onChange={(e) => setWords(e.target.value)} placeholder="offboard failsafe" /></label>
         <div className="row" role="group" aria-label="Show only">{FILTERS.map(([key, name]) => <button key={key} type="button" aria-pressed={where === key} onClick={() => setWhere(key)}>{name}</button>)}</div>

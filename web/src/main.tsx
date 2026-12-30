@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { ChallengePage } from "./Challenge";
 import { FlightsPage } from "./Flights";
 import { Demo } from "./Class";
-import { Alarms, Challenges, Classes, Front } from "./Front";
+import { Alarms, Challenges, Classes, Front, RolloutPage } from "./Front";
 import { OrganizerPage } from "./Organizer";
 import { NO_SERVER } from "./online";
 import { flushAll } from "./store";
@@ -18,6 +18,7 @@ function App() {
       : section === "organize" && !NO_SERVER ? <OrganizerPage challengeId={id || undefined} view={day} item={item} />
       : section === "demo" && NO_SERVER ? <Demo view={id} item={day} />
       : section === "classes" && NO_SERVER ? <Classes />
+      : section === "rollout" && NO_SERVER ? <RolloutPage />
       : section === "challenges" ? <Challenges />
       : section === "alarms" ? <Alarms />
       : section === "flights" ? <FlightsPage flight={id || undefined} /> : <Front />}

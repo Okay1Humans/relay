@@ -54,7 +54,7 @@ export function Front() {
 
 function Credits() {
   return (
-      <footer>Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. Relay's code and lessons were written with AI assistance. No drone pilot or teacher has reviewed the lessons yet. <a href={CODE} target="_blank" rel="noopener noreferrer">Code and methods</a></footer>
+      <footer>Flight logs: <a href="https://huggingface.co/datasets/jzx5496/uav-flight-anomaly-dataset" target="_blank" rel="noopener noreferrer">UAV-SEAD</a> by Aykut Kabaoglu, CC BY 4.0. Relay's code and lessons were written with AI assistance. No drone pilot or teacher has reviewed the lessons yet. <a href={CODE} target="_blank" rel="noopener noreferrer">Code and methods</a>{NO_SERVER && <>. <Link to="/rollout">Rollouts</Link></>}</footer>
   );
 }
 
@@ -71,6 +71,28 @@ export function Alarms() {
         <li className="air"><span aria-hidden="true">●●</span><b>2</b> in the air: the same drone, ten minutes apart.</li>
       </ol>
       <p><Link to="/flights" className="button">See the flights</Link></p>
+    </main>
+  );
+}
+
+type Rollout = { flags: Record<string, boolean>; rollout?: Record<string, { percent: number; about: string }>; changes?: { at: string; flag: string; percent: number; note: string }[] };
+
+/** The live site's own feature flags, and which side of them this device is on. */
+export function RolloutPage() {
+  useTitle("Rollouts · Relay");
+  const [data, setData] = useState<Rollout | null>(null);
+  useEffect(() => { api<Rollout>("/config", { device: deviceId() }).then(setData, () => {}); }, []);
+  return (
+    <main className="medium">
+      <Link to="/" className="back">← Front page</Link>
+      <h1>Rollouts</h1>
+      <p className="lead">New features on this site reach some devices first. They can be taken back without a new release.</p>
+      {data?.rollout && Object.entries(data.rollout).map(([name, f]) => <section key={name}>
+        <h2>{name}</h2><p>{f.about}</p>
+        <p><strong>{f.percent}% of devices.</strong> On this device it is {data.flags[name] ? "on" : "off"}.</p></section>)}
+      {data?.changes && data.changes.length > 0 && <><h2>Changes</h2>
+        <ol className="log">{data.changes.map((c) => <li key={c.at}><span>{c.percent}%</span>{c.flag}{c.note && `: ${c.note}`}, {new Date(c.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</li>)}</ol></>}
+      <p className="help">Your device chooses its side with a random number that never leaves this browser.</p>
     </main>
   );
 }

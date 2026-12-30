@@ -1,8 +1,9 @@
 pyulog>=1.4
 numpy
+pyarrow
 certifi
 boto3
-moto[server,kinesis]>=5.2
+moto[server,kinesis,dynamodb,s3,cloudformation,iam,awslambda]>=5.2
 pyspark>=4,<5
 pytest
 -e ../server[dev]

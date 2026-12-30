@@ -11,6 +11,7 @@ from psycopg import Connection
 
 FLAGS = {
     "open-practice": "The front page offers practice challenges that need no join code.",
+    "surprise-flight": "A button on the Flights page that opens a flight worth looking at.",
     "typo-search": "Flight search runs on Elasticsearch and forgives typing mistakes. Needs RELAY_SEARCH_URL.",
 }
 

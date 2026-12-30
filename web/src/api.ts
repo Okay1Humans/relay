@@ -4,7 +4,7 @@ import { answer, NO_SERVER } from "./online";
 export { ApiError, NetworkError };
 
 export async function api<T>(path: string, options: { method?: string; key?: string; device?: string; body?: unknown } = {}): Promise<T> {
-  if (NO_SERVER) return (await answer(path, options.body)) as T;
+  if (NO_SERVER) return (await answer(path, options.body, options.device)) as T;
   let response: Response;
   try {
     response = await fetch("/api" + path, {

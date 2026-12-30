@@ -8,7 +8,7 @@ Relay turns recordings like these into short challenges. You see a real flight u
 
 ![Two flights up to the moment the radio was lost](docs/front-page.png)
 
-**Status:** the public site has the challenges and all 371 flights, and runs entirely in the visitor's browser. Codes for groups, the organizer dashboard and feature flags need the server, which is not online. No real group has used it yet.
+**Status:** the public site has the challenges and all 371 flights, and runs entirely in the visitor's browser. It has [live feature flags](https://okay1humans.github.io/relay/rollout/). Codes for groups and the organizer dashboard need the server, which is not online. No real group has used it yet.
 
 ## What we found in 371 flights
 
@@ -52,6 +52,7 @@ Then open http://localhost:5300. For a computer without internet, see [the box](
 | [`web/`](web/) | The site, including the part that saves answers without a connection |
 | [`packs/`](packs/) | The challenges: Lost link, Tap or swipe and AP Calculus, each in English and Chinese |
 | [`site/`](site/) | Makes the public site: plain files, saved from a real server |
+| [`aws/`](aws/) | The same stream for a real AWS account. Ready, not run yet |
 | [`box/`](box/) | Everything in one file, for places with no internet |
 | [`docs/engineering.md`](docs/engineering.md) | What was slow, what locked up, what was measured |
 | [`SKILLS.md`](SKILLS.md) | Which technique is used where, and how far it was tested |

@@ -45,7 +45,13 @@ def main() -> None:
         write(out / "data" / "challenges" / f"{code}.json",
               {"code": code, "title": pack.title, "organizer": pack.authors[0], "closed_at": None, "pack": pack.model_dump(exclude_none=True)})
         practice.append({"code": code, "title": pack.title, "language": pack.language, "days": len(pack.days)})
-    write(out / "data" / "config.json", {"invite_required": False, "flags": {}, "practice": practice})
+    try:  # publishing the site must not lose the history of its flags
+        with urllib.request.urlopen(f"{ADDRESS}data/config.json", timeout=20) as reply:
+            changes = json.load(reply).get("changes", [])
+    except OSError:
+        changes = []
+    write(out / "data" / "config.json", {"invite_required": False, "flags": json.loads((ROOT / "site" / "flags.json").read_text()),
+                                         "changes": changes, "practice": practice})
 
     with running_relay() as (url, port):
         with gzip.open(ROOT / "flights" / "events.jsonl.gz", "rt") as lines, psycopg.connect(url, row_factory=dict_row) as conn:
@@ -76,7 +82,7 @@ def main() -> None:
     # Pages has no rewriting, so every address gets its own copy. 404.html catches the rest, such as single days.
     demo = ["people", "questions", "quiz", "days", "delivery", *[f"people/{p['id']}" for p in people],
             *[f"questions/{e['id']}" for d in board["days"] for e in d["exercises"]]]
-    for place in ["flights", "challenges", "alarms", "classes", "demo", *[f"demo/{d}" for d in demo], *[f"flights/{f['flight']}" for f in flights], *[f"c/{code}" for code in CHALLENGES]]:
+    for place in ["flights", "challenges", "alarms", "classes", "rollout", "demo", *[f"demo/{d}" for d in demo], *[f"flights/{f['flight']}" for f in flights], *[f"c/{code}" for code in CHALLENGES]]:
         (out / place).mkdir(parents=True, exist_ok=True)
         (out / place / "index.html").write_text(page, encoding="utf-8")
     (out / "404.html").write_text(page, encoding="utf-8")

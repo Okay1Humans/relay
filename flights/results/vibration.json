@@ -1,0 +1,13 @@
+{
+ "flights": 371,
+ "readings": 10345222,
+ "values": 62071332,
+ "seconds": 6.8,
+ "readings_per_second": 1526655,
+ "shake_in_air": 0.88,
+ "shake_on_ground": 0.38,
+ "seconds_in_air": 37467,
+ "flights_with_holes": 154,
+ "holes": 1066,
+ "flights_checked_with_numpy": 25
+}

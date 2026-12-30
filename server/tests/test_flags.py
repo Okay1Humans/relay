@@ -34,7 +34,7 @@ def config(client):
 
 def test_rollout_and_switching_off(client, organizer, config, database, capsys):
     challenge = organizer.launch()
-    assert config() == {"invite_required": False, "flags": {"open-practice": False, "typo-search": False},
+    assert config() == {"invite_required": False, "flags": {"open-practice": False, "surprise-flight": False, "typo-search": False},
                         "practice": []}
     admin.main(["practice", challenge["code"].lower(), "on"], database)
     assert config()["practice"] == []  # still behind the flag
@@ -62,3 +62,8 @@ def test_mistyped_flags_are_refused(client, database):
     for command in (["flag", "nope", "5"], ["practice", "NOPE99", "on"]):
         with pytest.raises(SystemExit):
             admin.main(command, database)
+
+
+def test_the_public_site_places_devices_the_same_way():
+    """web/src/store.test.ts checks these same values against the browser's version."""
+    assert [place("surprise-flight", d) for d in ("a", "device-1", "林")] == [70.63, 26.81, 60.24]
